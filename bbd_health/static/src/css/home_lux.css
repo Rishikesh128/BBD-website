@@ -945,3 +945,57 @@
   .lg .lg-flowrev{overflow-x:auto}
   .lg .lg-flowrev-track.run{animation:none!important}
 }
+/* =========================================================
+   MOBILE FIXES (keep this block at the very END of the file)
+   ========================================================= */
+.lg img,.lg video{max-width:100%}
+
+/* ---- tablet and mobile ---- */
+@media (max-width:991px){
+  /* stack two-column layouts (an earlier override had undone this) */
+  .lg .lg-hero-grid,.lg .lg-fit-grid,.lg .lg-el-grid,
+  .lg .lg-split,.lg .lg-faq-g{grid-template-columns:minmax(0,1fr)}
+  .lg .lg-hero-grid>*,.lg .lg-fit-grid>*,.lg .lg-split>*{min-width:0}
+  .lg .lg-hero-vis{justify-self:center;width:100%;max-width:420px}
+
+  /* header */
+  #wrapwrap .iron-header{max-width:100%}
+  #wrapwrap .iron-header .iron-row{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px}
+  #wrapwrap .iron-header .iron-nav,
+  #wrapwrap .iron-header .iron-search-desk{display:none}
+  #wrapwrap .iron-logo{min-width:0;flex:0 1 auto}
+  #wrapwrap .iron-logo img{max-width:140px;max-height:48px;width:auto;height:auto}
+  #wrapwrap .iron-actions{display:flex;flex:0 0 auto;gap:8px;margin-left:auto}
+  #wrapwrap .iron-mobile-bar{display:flex;flex-wrap:nowrap;gap:20px;overflow-x:auto;padding:8px 16px;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  #wrapwrap .iron-mobile-bar .iron-link{flex:0 0 auto}
+  #wrapwrap .iron-announce{overflow:hidden;max-width:100%}
+}
+
+/* ---- phones ---- */
+@media (max-width:575px){
+  .lg .lg-hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .lg .lg-hero-stats b{font-size:1.5rem}
+  .lg .lg-hero-stats span{font-size:.55rem;letter-spacing:.08em}
+
+  /* floating badges stay inside the screen */
+  .lg .lg-hero-vis{max-width:300px}
+  .lg .lg-g1{left:-6px}
+  .lg .lg-ring{right:-4px}
+  .lg .lg-frame .lg-glass{right:8px;bottom:8%}
+
+  .lg .lg-cta{flex-direction:column;align-items:stretch}
+  .lg .lg-btn{justify-content:center;text-align:center;max-width:100%;padding-left:18px;padding-right:18px}
+
+  .lg .lg-tabs{display:flex;width:100%}
+  .lg .lg-tab{flex:1 1 0;min-width:0;padding:12px 6px;letter-spacing:.06em}
+
+  .lg .lg-packs .lg-pack.lg-pack-photo{width:min(22em,78%)}
+  .lg .lg-packs[data-active="choco"] .lg-pack-photo.lg-pack-choco,
+  .lg .lg-packs[data-active="classic"] .lg-pack-photo.lg-pack-classic{transform:translate(-55%,-58%)}
+  .lg .lg-packs[data-active="choco"] .lg-pack-photo.lg-pack-classic,
+  .lg .lg-packs[data-active="classic"] .lg-pack-photo.lg-pack-choco{transform:translate(-35%,-28%) scale(.7)}
+
+  .lg .lg-head h2,.lg .lg-split h2,.lg .lg-faq-g h2,.lg .lg-fit-copy h2,
+  .lg .lg-el .lg-head h2,.lg .lg-banner h2{font-size:clamp(2rem,10vw,2.8rem);line-height:1.08;overflow-wrap:break-word}
+  .lg .lg-why-g .lg-why-i{padding:10px 0;border-left:0}
+}
