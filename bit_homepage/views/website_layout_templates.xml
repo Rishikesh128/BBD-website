@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- The public website's "9 dots" waffle icon (o_frontend_to_backend_apps_btn,
+         shown to logged-in internal users, website/views/website_templates.xml)
+         normally opens a dropdown listing each top-level app menu. Point it
+         straight at /bitoze instead, and drop the now-unreachable dropdown. -->
+    <template id="frontend_to_backend_apps_btn_home" inherit_id="website.layout">
+        <xpath expr="//a[hasclass('o_frontend_to_backend_apps_btn')]" position="attributes">
+            <attribute name="href">/bitoze</attribute>
+            <attribute name="data-bs-toggle"></attribute>
+            <attribute name="title">Go to your Homepage</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_frontend_to_backend_apps_menu')]" position="replace"/>
+    </template>
+
+</odoo>

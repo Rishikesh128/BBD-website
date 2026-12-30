@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="tch_bbd_about" name="About Us">
+<t t-call="website.layout">
+<t t-set="pageName" t-value="'About Us'"/>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/bbd_health/static/src/css/about_us.css"/>
+
+<div class="abx" id="abx">
+  <section class="dark center">
+    <div class="box">
+      <span class="eye">About BBD Health &amp; Nutrition</span>
+      <h1>Reviving the Roots<br/>of Nutrition</h1>
+      <p>Pure, raw and unadulterated nutrition, made accessible to everyone.</p>
+      <a class="btn-g" href="#journey">Walk through our journey</a>
+    </div>
+  </section>
+
+  <section class="sky" id="journey">
+    <div class="night"></div><div class="sun"></div>
+    <div class="box center">
+      <span class="eye">Our story</span><h2>Why we started</h2>
+      <div class="walk">
+        <div class="step"><b>1</b><h3>The question</h3><p>What we eat every day should be something we can trust. We wanted to know what goes into it and where it comes from.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>2</b><h3>A simple goal</h3><p>Our journey began with one aim: to bring nature’s best nutrients to every home.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>3</b><h3>What we deal in</h3><p>Whey water, peanut butter, honey and more everyday nutrition, chosen with purity in mind.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>4</b><h3>Earning trust</h3><p>Honest labelling, careful sourcing and testing, backed by our FSSAI, QMS and HACCP certificates.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>5</b><h3>A growing community</h3><p>From a small team of health enthusiasts, we have grown into a community built around wellness, purity and balance.</p></div>
+      </div>
+      <a class="map" href="/bbd_health/static/src/images/about_head.jpg" target="_blank"><img src="/bbd_health/static/src/images/about_head.jpg" alt="Our product journey"/></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="box two">
+      <div class="card"><span class="eye">Our mission</span><h2>Healthier lives</h2><p>To empower people to live healthier lives by making pure nutrition accessible to all, with high standards of quality, openness about how and where our products come from, fair prices and caring support.</p></div>
+      <div class="card"><span class="eye">Our vision</span><h2>Nutrition for all</h2><p>To help people get healthy with pure, raw, unadulterated products at comfortable rates, and to create new products that simplify nutrition while respecting each body’s needs.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box center">
+      <span class="eye">The people behind BBD</span><h2>Leadership team</h2>
+      <div class="team">
+        <div class="mem" tabindex="0"><img src="/bbd_health/static/src/images/founder.webp" alt="Vishnu Bhadoria"/><div class="info"><h3>Vishnu Bhadoria</h3><small>Founder &amp; CEO</small></div></div>
+<div class="mem" tabindex="0"><img src="https://ui-avatars.com/api/?name=Rishikesh+Tiwari&amp;background=b49a6a&amp;color=fff&amp;size=600" alt="Rishikesh Tiwari"/><div class="info"><h3>Rishikesh Tiwari</h3><small>CTO</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box center">
+      <span class="eye">Quality you can check</span><h2>Certifications</h2>
+      <div class="certs"><details><summary>FSSAI Certificate</summary><iframe loading="lazy" title="FSSAI Certificate" src="/bbd_health/static/src/pdf/fssai.pdf#view=FitH"></iframe></details><details><summary>QMS Certificate</summary><iframe loading="lazy" title="QMS Certificate" src="/bbd_health/static/src/pdf/QMS.pdf#view=FitH"></iframe></details><details><summary>QCCI HACCP Certificate</summary><iframe loading="lazy" title="QCCI HACCP Certificate" src="/bbd_health/static/src/pdf/QCCI_HACCP.pdf#view=FitH"></iframe></details></div>
+      <a class="btn-g" href="/shop">Shop our products</a><a class="btn-g" href="/contact_us">Talk to us</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+    var root = document.getElementById('abx');
+    var sky = document.getElementById('journey');
+    var parts = sky.querySelectorAll('.walk > *');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) { root.classList.add('js'); }
+    function walk() {
+        var box = sky.getBoundingClientRect();
+        var h = window.innerHeight;
+        var p = Math.max(0, Math.min(1, (h - box.top) / Math.max(h, box.height * 0.8)));
+        sky.style.setProperty('--p', p);
+        parts.forEach(function (el, i) {
+            el.classList.toggle('on', p * 14 >= i + 1);
+        });
+    }
+    document.addEventListener('scroll', walk, true);
+    window.addEventListener('resize', walk);
+    walk();
+    root.querySelectorAll('.mem').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--y', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg');
+            card.style.setProperty('--x', (0.5 - (e.clientY - r.top) / r.height) * 22 + 'deg');
+        });
+        card.addEventListener('mouseleave', function () {
+            card.style.removeProperty('--x');
+            card.style.removeProperty('--y');
+        });
+    });
+})();
+</script>
+</t>
+</template>
+</odoo>

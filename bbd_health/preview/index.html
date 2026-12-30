@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>homepage | Preview</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* --- PREVIEW ONLY: fake Odoo backend so forms don't break --- */
+        (function () {
+            var realFetch = window.fetch.bind(window);
+            window.fetch = function (url, opts) {
+                var u = String(url);
+                if (u.indexOf('/contact_me') !== -1) {
+                    return Promise.resolve(new Response(JSON.stringify({
+                        jsonrpc: '2.0', id: null,
+                        result: { status: 'success', message: 'PREVIEW: message received (nothing was sent).' }
+                    }), { headers: { 'Content-Type': 'application/json' } }));
+                }
+                return realFetch(url, opts);
+            };
+        })();
+    </script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="../static/src/css/header.css">
+        <div id="ironProgress"></div>
+        <div class="iron-announce" aria-hidden="true">
+            <div>
+                <span>Enjoy complimentary delivery on orders above ₹999</span>
+                <span>Certified organic nutrition, thoughtfully curated for dedicated lifters</span>
+                <span>Discover wholesome whey water, luxurious peanut butter and golden honey</span>
+                <span>Conquer the platform, then replenish with purpose</span>
+                <span>Savour raw forest honey, gathered from nature’s untamed sanctuaries</span>
+                <span>Indulge in irresistibly crunchy peanut butter, crafted for discerning palates</span>
+                <span>Elevate every morning with honest, nourishing essentials</span>
+                <span>FitBite: exceptional crunch, effortlessly portable, under ₹10</span>
+                <span>Where nature’s richness meets your relentless ambition</span>
+                <span>Cultivate enduring rituals with exquisite everyday nutrition</span>
+                <span>Embrace the timeless purity of thoughtfully sourced ingredients</span>
+                <span>Fortify your routine with wholesome multigrain goodness and fresh tofu</span>
+            </div>
+        </div>
+
+        <header class="iron-header" id="ironHeader">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="iron-row">
+                    <a class="iron-logo" href="index.html"><img src="../static/src/images/logo.webp"
+                            alt="BBD Health &amp; Nutrition"></a>
+                    <nav class="iron-nav" aria-label="Main">
+                        <a class="iron-link active" href="index.html">Home</a>
+                        <a class="iron-link " href="/shop">Shop</a>
+                        <a class="iron-link " href="/event">Events</a>
+                        <a class="iron-link " href="diet-plan.html">Diet Plan</a>
+                        <a class="iron-link " href="about_us.html">About</a>
+                        <a class="iron-link " href="contact_us.html">Contact</a>
+                    </nav>
+                    <div class="iron-search iron-search-desk">
+                        <form action="#" class="d-flex" onsubmit="return false"><input type="search"
+                                class="form-control" placeholder="Search products..." /></form>
+                    </div>
+
+
+                    <div class="iron-actions ms-auto ms-lg-0">
+
+                        <a class="iron-icon d-none d-lg-grid" href="/web/login" aria-label="Sign in"><i
+                                class="fas fa-user"></i></a>
+
+
+                        <a href="/shop/cart" class="iron-icon" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <sup class="my_cart_quantity badge d-none">0</sup>
+                        </a>
+                        <a href="contact_us.html?type=partner" class="iron-btn d-none d-md-inline-flex"><i
+                                class="fas fa-handshake"></i> Sell With Us</a>
+                        <button class="iron-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#mainSidebar" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="iron-mobile-bar">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+            </div>
+        </header>
+
+        <div class="offcanvas offcanvas-start iron-off" tabindex="-1" id="mainSidebar"
+            aria-labelledby="mainSidebarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="mainSidebarLabel" style="font-family:var(--head);font-size:1.8rem">BBD
+                    Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+                <hr>
+                <a href="/web/login" class="iron-btn">Sign In</a>
+
+                <div class="mt-4"><a href="contact_us.html?type=partner" class="iron-btn"><i
+                            class="fas fa-handshake"></i> Sell With Us</a></div>
+            </div>
+        </div>
+
+        <main>
+            <div id="wrap" class="oe_structure">
+
+
+                <link rel="preconnect" href="https://fonts.googleapis.com">
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Jost:wght@400;500;600;700&amp;display=swap"
+                    rel="stylesheet">
+                <link rel="stylesheet" href="../static/src/css/home_lux.css">
+
+                <div class="lg" id="lgRoot">
+
+                    <svg class="lg-sprite" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="lgHg" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#ffd96e"></stop>
+                                <stop offset=".55" stop-color="#e9a817"></stop>
+                                <stop offset="1" stop-color="#b5700a"></stop>
+                            </linearGradient>
+                            <linearGradient id="lgGoldG" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#fff0b8"></stop>
+                                <stop offset=".45" stop-color="#d9a83c"></stop>
+                                <stop offset="1" stop-color="#7a4f10"></stop>
+                            </linearGradient>
+                            <symbol id="lgPeanut" viewBox="0 0 40 64">
+                                <g fill="#7a431a">
+                                    <ellipse cx="20" cy="17" rx="15" ry="17"></ellipse>
+                                    <ellipse cx="20" cy="45" rx="17" ry="19"></ellipse>
+                                </g>
+                                <g fill="#e3b476">
+                                    <ellipse cx="20" cy="17" rx="12.5" ry="14.5"></ellipse>
+                                    <ellipse cx="20" cy="45" rx="14.5" ry="16.5"></ellipse>
+                                </g>
+                                <g fill="#b9843f">
+                                    <circle cx="14" cy="13" r="1.3"></circle>
+                                    <circle cx="24" cy="19" r="1.3"></circle>
+                                    <circle cx="18" cy="24" r="1.1"></circle>
+                                    <circle cx="12" cy="42" r="1.3"></circle>
+                                    <circle cx="26" cy="40" r="1.3"></circle>
+                                    <circle cx="19" cy="50" r="1.3"></circle>
+                                    <circle cx="27" cy="52" r="1.1"></circle>
+                                </g>
+                            </symbol>
+                        </defs>
+                    </svg>
+
+
+                    <div class="lg-loader" id="lgLoader" aria-hidden="true">
+                        <div class="lg-loader-in">
+                            <div class="lg-cradle">
+                                <div class="lg-cradle-top"></div>
+                                <div class="lg-cradle-post l"></div>
+                                <div class="lg-cradle-post r"></div>
+                                <div class="lg-balls">
+                                    <span class="lg-b lg-b1"></span>
+                                    <span class="lg-b lg-b2"></span>
+                                    <span class="lg-b lg-b3"></span>
+                                    <span class="lg-b lg-b4"></span>
+                                    <span class="lg-b lg-b5"></span>
+                                </div>
+                                <div class="lg-cradle-base"></div>
+                            </div>
+                            <div class="lg-loader-brand">BBD</div>
+                            <div class="lg-loader-sub">Health &amp; Nutrition</div>
+                            <div class="lg-loader-bar"><i></i></div>
+                        </div>
+                    </div>
+
+
+                    <section class="lg-hero" id="lgHero">
+                        <svg class="lg-drip-top" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice"
+                            aria-hidden="true">
+                            <path fill="url(#lgHg)"
+                                d="M0 0H1440V26C1380 40 1330 18 1260 30S1120 44 1040 28S880 16 800 32S640 46 560 28S400 18 320 34S160 44 80 28S20 22 0 30Z">
+                            </path>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M120 14 h26 v70 a13 13 0 0 1 -26 0 z"
+                                style="--t:5s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="133" cy="96"
+                                style="--d:0.0s;--t:6s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M330 14 h26 v120 a13 13 0 0 1 -26 0 z"
+                                style="--t:6s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="343" cy="146"
+                                style="--d:0.9s;--t:7s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M560 14 h26 v50 a13 13 0 0 1 -26 0 z"
+                                style="--t:4.5s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="573" cy="76"
+                                style="--d:1.8s;--t:5.5s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M780 14 h26 v100 a13 13 0 0 1 -26 0 z"
+                                style="--t:5.5s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="793" cy="126"
+                                style="--d:2.7s;--t:6.5s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M1010 14 h26 v60 a13 13 0 0 1 -26 0 z"
+                                style="--t:6.5s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="1023" cy="86"
+                                style="--d:3.6s;--t:7.5s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M1180 14 h26 v130 a13 13 0 0 1 -26 0 z"
+                                style="--t:5s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="1193" cy="156"
+                                style="--d:4.5s;--t:6s"></circle>
+
+                            <path class="lg-drip" fill="url(#lgHg)" d="M1350 14 h26 v80 a13 13 0 0 1 -26 0 z"
+                                style="--t:4.8s"></path>
+                            <circle class="lg-dropfall" r="5" fill="url(#lgHg)" cx="1363" cy="106"
+                                style="--d:5.4s;--t:5.8s"></circle>
+
+                        </svg>
+
+                        <div class="lg-dust" aria-hidden="true">
+
+                            <i style="--x:8%;--s:3px;--t:9s;--d:-0.0s"></i>
+
+                            <i style="--x:45%;--s:5px;--t:11s;--d:-1.4s"></i>
+
+                            <i style="--x:82%;--s:7px;--t:13s;--d:-2.8s"></i>
+
+                            <i style="--x:23%;--s:9px;--t:15s;--d:-4.199999999999999s"></i>
+
+                            <i style="--x:60%;--s:3px;--t:17s;--d:-5.6s"></i>
+
+                            <i style="--x:1%;--s:5px;--t:9s;--d:-7.0s"></i>
+
+                            <i style="--x:38%;--s:7px;--t:11s;--d:-8.399999999999999s"></i>
+
+                            <i style="--x:75%;--s:9px;--t:13s;--d:-9.799999999999999s"></i>
+
+                            <i style="--x:16%;--s:3px;--t:15s;--d:-11.2s"></i>
+
+                            <i style="--x:53%;--s:5px;--t:17s;--d:-12.6s"></i>
+
+                            <i style="--x:90%;--s:7px;--t:9s;--d:-14.0s"></i>
+
+                            <i style="--x:31%;--s:9px;--t:11s;--d:-15.399999999999999s"></i>
+
+                            <i style="--x:68%;--s:3px;--t:13s;--d:-16.799999999999997s"></i>
+
+                            <i style="--x:9%;--s:5px;--t:15s;--d:-18.2s"></i>
+
+                            <i style="--x:46%;--s:7px;--t:17s;--d:-19.599999999999998s"></i>
+
+                            <i style="--x:83%;--s:9px;--t:9s;--d:-21.0s"></i>
+
+                        </div>
+
+                        <div class="lg-wrap lg-hero-grid">
+                            <div class="lg-hero-copy">
+                                <span class="lg-kicker"><span class="lg-diamond"></span> Certified organic · Small
+                                    batch</span>
+                                <h1 class="lg-h1">
+                                    <span class="ln"><span>Every Spoon,</span></span>
+                                    <span class="ln"><span>a golden</span></span>
+                                    <span class="ln"><span> <em>ritual.</em></span></span>
+                                </h1>
+                              <p class="lg-hero-p">An exquisite collection for life’s everyday rituals, from raw, golden honey and indulgent peanut butter to wholesome plant-based favourites and FitBite, our little luxury made to travel with you.</p>
+                                <div class="lg-cta">
+                                    <a href="/shop" class="lg-btn">Shop the collection <span>→</span></a>
+                                    <a href="/shop?search=fitbite" class="lg-btn lg-btn-ghost">Meet FitBite</a>
+                                </div>
+                                <div class="lg-hero-stats">
+                                    <div><b data-count="4.8" data-dec="1">4.8</b><span>Average rating</span></div>
+                                    <div><b data-count="12000" data-suf="+">12,000+</b><span>Happy customers</span></div>
+                                    <div><b data-count="100" data-suf="%">100%</b><span>Certified organic</span></div>
+                                </div>
+                            </div>
+
+                            <div class="lg-hero-vis">
+                                <div class="lg-arch">
+                                    <div class="lg-arch-in">
+                                        <img src="../static/src/images/header_home_curve.png"
+                                            alt="BBD organic honey and peanut butter">
+                                    </div>
+                                </div>
+                                <div class="lg-ring" aria-hidden="true">
+                                    <svg viewBox="0 0 160 160">
+                                        <defs>
+                                            <path id="lgRingPath"
+                                                d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path>
+                                        </defs>
+                                        <text>
+                                            <textPath href="#lgRingPath" textLength="384" lengthAdjust="spacing">FITBITE
+                                                · UNDER ₹10 · CRUNCHY · </textPath>
+                                        </text>
+                                    </svg>
+                                    <div class="lg-ring-core">
+                                        <div><b>Fit<br>Bite</b><small>Under ₹10</small></div>
+                                    </div>
+                                </div>
+                                <div class="lg-glass lg-g1"><b>4.8</b><span class="st">★★★★★</span><span>Loved by
+                                        lifters</span></div>
+                             
+                            </div>
+                        </div>
+                        <div class="lg-scroll"><span>Scroll</span><i></i></div>
+                    </section>
+
+
+                    
+                    <div class="lg-marq" aria-hidden="true">
+                        <div>
+                            <span>FitBite · under ₹10</span>
+                            <span>Raw Organic honey</span>
+<span>Natural Honey</span>
+                            <span>Chocolate Crunchy CoreFit</span>
+<span>Classic Crunchy CoreFit</span>
+                            <span>Whey water</span>
+                            <span>Tofu</span>
+                            <span>Multigrain aata</span>
+
+                        </div>
+                    </div>
+
+                    <section class="lg-sec lg-fit">
+    <div class="lg-wrap">
+        <div class="lg-head lg-rv">
+            <span class="lg-eyebrow">The BBD Pantry</span>
+            <h2>Good Products, made to be <em>savoured.</em></h2>
+            <p>From golden honey to hearty grains, discover essentials chosen for your everyday rituals.</p>
+        </div>
+
+        <div class="lg-mosaic">
+            <a href="/shop/category/peanut-butter-18" class="lg-mt lg-mt-pb lg-rv">
+                 <img src="../static/src/images/Core Fit Peanut Butter Duo.png" alt="CoreFit " loading="lazy"/>
+              
+                <div class="lg-mt-text">
+                    <small>CoreFit</small>
+                    <h3>Peanut <em>Butter</em></h3>
+                    <p>Roasted richness with a generous crunch.</p>
+                    <span><i>Classic Crunchy</i><i>Chocolate Crunchy</i></span>
+                </div>
+            </a>
+            <a href="/shop?search=fitbite" class="lg-mt lg-mt-fit lg-rv">
+                <img src="../static/src/images/FITBITE Peanut Butter Duo Advertisement.png" alt="FitBite Chocolate Peanut Butter" loading="lazy"/>
+                <div class="lg-mt-text">
+                    <small>Just ₹10</small>
+                    <h3>Fit<em>Bite</em></h3>
+                    <p>A pocket-sized indulgence for busy days.</p>
+                    <span><i>Classic Crunchy</i><i>Chocolate Crunchy</i></span>
+                </div>
+            </a>
+              <a href="/shop/category/honey-19" class="lg-mt lg-mt-honey lg-rv">
+                  <img src="../static/src/images/BBD Honey Wellness Collection.png" alt="Fresh tofu" loading="lazy"/>
+              
+                <div class="lg-mt-text">
+                    <small>From the forests</small>
+                    <h3>Golden <em>Honey</em></h3>
+                    <p>Nature’s sweetness, gracefully gathered.</p>
+                    <span><i>Raw Organic</i><i>Natural</i></span>
+                </div>
+            </a>
+            <a href="/shop/category/tofu-21" class="lg-mt lg-mt-tofu lg-rv">
+                <img src="../static/src/images/BBD Tofu_ Plant-Based Goodness.png" alt="Fresh tofu" loading="lazy"/>
+                <div class="lg-mt-text">
+                    <small>Plant protein</small>
+                    <h3>Fresh <em>Tofu</em></h3>
+                    <p>Delicate, versatile and wholesome.</p>
+                </div>
+            </a>
+          
+            <a href="/shop/category/whey-watar-22" class="lg-mt lg-mt-whey lg-rv">
+                <img src="../static/src/images/BBD Whey Water Splash Advertisement.png" alt="BBD whey water" loading="lazy"/>
+                <div class="lg-mt-text">
+                    <small>Refreshment</small>
+                    <h3>Whey <em>Water</em></h3>
+                    <p>A light, refreshing addition to your day.</p>
+                </div>
+            </a>
+            <a href="/shop/category/multi-grain-aata-20" class="lg-mt lg-mt-atta lg-rv">
+                <img src="../static/src/images/BBD Multigrain Atta Nutrition Packaging.png" alt="Multigrain atta" loading="lazy"/>
+                <div class="lg-mt-text">
+                    <small>Everyday staple</small>
+                    <h3>Multigrain <em>Atta</em></h3>
+                    <p>Hearty grains for honest home cooking.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+                </section>
+
+                    <section class="lg-sec lg-fit" id="fitbite">
+                        <div class="lg-wrap lg-fit-grid">
+                            <div class="lg-stage lg-rv">
+                                <div class="lg-rays"></div>
+                                <div class="lg-disc"></div>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:8%;--t:8s;--d:-0.0s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:23%;--t:10s;--d:-1.7s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:38%;--t:12s;--d:-3.4s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:53%;--t:8s;--d:-5.1s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:68%;--t:10s;--d:-6.8s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                                <svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true"
+                                    style="--x:83%;--t:12s;--d:-8.5s">
+                                    <use href="#lgPeanut"></use>
+                                </svg>
+
+                              <div class="lg-packs" id="lgPacks" data-active="choco">
+    <div class="lg-pack lg-pack-choco lg-pack-photo">
+        <img src="../static/src/images/choco_fitbite.png" alt="FitBite Choco Crunchy"/>
+    </div>
+    <div class="lg-pack lg-pack-classic lg-pack-photo">
+        <img src="../static/src/images/classic_fitbite.png" alt="FitBite Classic Crunchy"/>
+    </div>
+</div>
+                                <div class="lg-coin">
+                                    <div><small>Only</small><b>Under ₹10</b><small>Per FitBite</small></div>
+                                </div>
+                            </div>
+
+                            <div class="lg-fit-copy lg-rv" style="--d:120ms">
+                                <div class="lg-badge-row"><span class="lg-chip g">Most loved</span><span
+                                        class="lg-chip">Only at BBD</span></div>
+                                <h2>FitBite. The <em>₹10</em> peanut butter you will actually carry.</h2>
+                                <p>Our most unique creation: real crunchy peanut butter, made small, made affordable and
+                                    made for the gym bag. Grab one between sets, after the lift or whenever the craving
+                                    hits.</p>
+
+                                <div class="lg-tabs" role="tablist">
+                                    <button class="lg-tab on" type="button" data-f="choco">Choco Crunchy</button>
+                                    <button class="lg-tab" type="button" data-f="classic">Classic Crunchy</button>
+                                </div>
+
+                                <div class="lg-flav on" data-f="choco">
+                                    <h3>Choco <em>Crunchy</em></h3>
+                                    <p>Deep cocoa wrapped around roasted peanut crunch. Dessert-grade indulgence that
+                                        still belongs in a training day.</p>
+                                    <a class="lg-btn" href="/shop?search=fitbite">Get Choco Crunchy <span>→</span></a>
+                                </div>
+                                <div class="lg-flav" data-f="classic">
+                                    <h3>Classic <em>Crunchy</em></h3>
+                                    <p>Pure roasted-peanut flavour with a proper crunch. Peanut butter the way it was
+                                        always meant to taste.</p>
+                                    <a class="lg-btn" href="/shop?search=fitbite">Get Classic Crunchy <span>→</span></a>
+                                </div>
+
+                                <ul class="lg-fit-feat">
+                                    <li>Under ₹10 a pack</li>
+                                    <li>Two crunchy flavours</li>
+                                    <li>Gym-bag ready</li>
+                                    <li>Crunch in every bite</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+
+                  <section class="lg-sec lg-dark lg-rit">
+    <div class="lg-wrap">
+        <div class="lg-head lg-rv">
+            <span class="lg-eyebrow">The Signature Duo</span>
+            <h2>Two classics, made to be <em>savoured.</em></h2>
+            <p>One rich and roasted, the other golden and wild. Each brings its own pleasure to your table.</p>
+        </div>
+
+        <div class="lg-el-grid">
+            <article class="lg-panel lg-panel-pb lg-film lg-rv">
+                <div class="lg-video">
+                    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata"
+                        poster="../static/src/images/peanut-poster.webp" aria-label="Peanut butter being swirled and spread">
+                        <source src="../static/src/videos/corefit_video.mp4" type="video/mp4"/>
+                    </video>
+                </div>
+                <div class="lg-film-text">
+                    <span class="lg-tag">For your active hours</span>
+                    <h3>Crunchy <em>Peanut Butter</em></h3>
+                    <p>Slow-roasted character, a velvety body and a generous crunch. A hearty companion for training days and unhurried breakfasts alike.</p>
+                    <ul class="lg-ticks">
+                        <li>A satisfying source of protein and healthy fats</li>
+                        <li>A wholesome spoonful after your workout</li>
+                        <li>Luxurious on warm toast or blended into smoothies</li>
+                    </ul>
+                    <a href="/shop/category/peanut-butter-18" class="lg-btn">Discover peanut butter <span>→</span></a>
+                </div>
+            </article>
+
+            <article class="lg-panel lg-panel-hn lg-film lg-rv" style="--d:140ms">
+                <div class="lg-video">
+                    <video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata"
+                        poster="../static/src/images/honey-poster.webp" aria-label="Golden honey pouring into a glass jar">
+                        <source src="../static/src/videos/honey_video.mp4" type="video/mp4"/>
+                    </video>
+                </div>
+                <div class="lg-film-text">
+                    <span class="lg-tag">For your quiet rituals</span>
+                    <h3>Raw Organic <em>Honey</em></h3>
+                    <p>Unhurried and golden, gathered from the forests of Uttarakhand and Patalkot, and bottled with its natural character intact.</p>
+                    <ul class="lg-ticks">
+                        <li>Certified organic, harvested from wild forests</li>
+                        <li>A graceful, natural sweetness for every day</li>
+                        <li>Exquisite in warm water, tea or a morning bowl</li>
+                    </ul>
+                    <a href="/shop/category/honey-19" class="lg-btn">Discover honey <span>→</span></a>
+                </div>
+            </article>
+        </div>
+    </div>
+                  </section>
+
+                    <section class="lg-sec lg-why">
+                        <div class="lg-wrap">
+                            <div class="lg-head lg-rv">
+                                <span class="lg-eyebrow">Why BBD Health & Nutrition</span>
+                                <h2>Made for everyday <em>wellbeing</em></h2>
+                                <p>A thoughtful approach to product quality, useful nutrition and everyday routines.</p>
+                            </div>
+                            <div class="lg-why-g">
+
+                                <div class="lg-why-i lg-rv" style="--d:0ms"><span>01</span>
+                                    <h3>Certified Organic</h3>
+                                    <p>We focus on ingredient transparency and clear product information, so you can
+                                        make a more informed choice.</p>
+                                </div>
+
+                                <div class="lg-why-i lg-rv" style="--d:100ms"><span>02</span>
+                                    <h3>Sustainable Practices</h3>
+                                    <p>We value responsible sourcing and continually work to make better choices across
+                                        our products.</p>
+                                </div>
+
+                                <div class="lg-why-i lg-rv" style="--d:200ms"><span>03</span>
+                                    <h3>Expert Formulations</h3>
+                                    <p>A considered range for active routines, everyday meals and balanced lifestyles.
+                                    </p>
+                                </div>
+
+                                <div class="lg-why-i lg-rv" style="--d:300ms"><span>04</span>
+                                    <h3>Customer Satisfaction</h3>
+                                    <p>A customer-first experience, with clear product details and support when you need
+                                        it.</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </section>
+                 
+
+            <section class="lg-sec lg-dark lg-rit">
+    <div class="lg-outline" aria-hidden="true">
+        <div>
+            <span>FUEL · FLOURISH · REPEAT ·</span><span>FUEL · FLOURISH · REPEAT ·</span><span>FUEL · FLOURISH · REPEAT ·</span><span>FUEL · FLOURISH · REPEAT ·</span>
+        </div>
+    </div>
+    <div class="lg-wrap">
+        <div class="lg-head lg-rv">
+            <span class="lg-eyebrow">The Art of Fuelling</span>
+            <h2>The athlete’s <em>ritual</em></h2>
+            <p>Thoughtful nourishment for every chapter of your training, from the first lift to the final, hard-earned repetition.</p>
+        </div>
+        <div class="lg-steps">
+
+            <div class="lg-step lg-rv" style="--d:0ms">
+                <div class="lg-step-n">1</div>
+                <small>The prelude</small>
+                <h3>Golden energy</h3>
+                <p>Begin with a spoonful of raw honey, a graceful, natural sweetness to accompany you into your session.</p>
+                <b>Raw Organic Honey || Natural Honey</b>
+            </div>
+
+            <div class="lg-step lg-rv" style="--d:120ms">
+                <div class="lg-step-n">2</div>
+                <small>The interlude</small>
+                <h3>Effortless indulgence</h3>
+                <p>Pause and savour FitBite: rich, crunchy peanut butter, elegantly portioned for life in motion, at just ₹10.</p>
+                <b>FitBite · Chocolate Crunchy or Classic Crunchy</b>
+            </div>
+
+            <div class="lg-step lg-rv" style="--d:240ms">
+                <div class="lg-step-n">3</div>
+                <small>The finale</small>
+                <h3>Restorative pleasure</h3>
+                <p>Conclude with velvety peanut butter and chilled whey water, a satisfying reward for your dedication.</p>
+                <b>CoreFit Peanut Butter + Whey Water</b>
+            </div>
+
+        </div>
+    </div>
+            </section>
+
+
+                    
+
+
+                    <section class="lg-sec lg-paper">
+                        <div class="lg-wrap lg-split">
+                            <div class="lg-rv">
+                                <div class="lg-frame">
+                                    <img src="../static/src/images/BBD Whey Water Splash Advertisement.png"
+                                        alt="A bottle of BBD whey water" loading="lazy">
+                                    <div class="lg-glass"><b>Whey Water</b><span>Immunity &amp; recovery</span></div>
+                                </div>
+                            </div>
+                            <div class="lg-rv" style="--d:140ms">
+                                <span class="lg-eyebrow lg-left">Spotlight</span>
+                                <h2>A lighter way to enjoy <em>whey water</em></h2>
+                                <p>A versatile by-product of dairy-making, whey water can be enjoyed in different ways.
+                                    Explore the product details and nutrition information to see whether it fits your
+                                    routine.</p>
+                                <ul class="lg-ticks">
+                                    <li>A refreshing addition to your daily routine</li>
+                                    <li>Use chilled or as suggested on the product label</li>
+                                    <li>Check the nutrition panel for serving information</li>
+                                </ul>
+                                <a href="/shop/category/whey-watar-22" class="lg-btn">Try whey water <span>→</span></a>
+                            </div>
+                        </div>
+                    </section>
+
+
+                   <section class="lg-sec lg-rev">
+    <div class="lg-wrap">
+        <div class="lg-head lg-rv">
+            <span class="lg-eyebrow">Reviews</span>
+            <h2>Words from our <em>customers</em></h2>
+        </div>
+        <div class="lg-review-proof lg-rv">
+            <div><b>12,000+</b><span>Happy customers</span></div>
+            <i></i>
+            <div><b>4.8<span class="lg-proof-outof">/5</span></b><span>Average customer rating</span></div>
+        </div>
+    </div>
+    <div class="lg-flowrev">
+      
+<div class="lg-flowrev-track" id="lgRevTrack">
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>I’m absolutely loving the products from BBD Health &amp; Nutrition! The Chocolate Crunchy Peanut Butter is a game-changer. It's become my favourite post-workout treat!</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Satendra+Shrivas&background=c8962e&color=110c07" alt="Satendra Shrivas" loading="lazy"/>
+            <div>Satendra Shrivas<small>Bhopal, MP </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>The Raw Organic Honey has a lovely taste and rich texture. I enjoy adding it to my morning routine. A wonderful product concept!</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Ananya+Sharma&background=c8962e&color=110c07" alt="Ananya Sharma" loading="lazy"/>
+            <div>Ananya Sharma<small>Indore, MP </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>FITBITE Classic Peanut Butter is a great everyday snack idea. The compact packaging and creamy peanut butter combination make it really convenient.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Rahul+Verma&background=c8962e&color=110c07" alt="Rahul Verma" loading="lazy"/>
+            <div>Rahul Verma<small>New Delhi </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>BBD Multigrain Atta looks like a great addition to everyday meals. I love the idea of bringing multiple grains together in one product.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Priya+Patel&background=c8962e&color=110c07" alt="Priya Patel" loading="lazy"/>
+            <div>Priya Patel<small>Ahmedabad, Gujarat </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>The BBD Tofu concept is impressive! A versatile plant-based food option that can be included in so many delicious recipes.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Amit+Kumar&background=c8962e&color=110c07" alt="Amit Kumar" loading="lazy"/>
+            <div>Amit Kumar<small>Jaipur, Rajasthan </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>Love the chocolate flavour concept of FITBITE! The ₹10 pack format is especially interesting for people looking for convenient snack portions.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Neha+Singh&background=c8962e&color=110c07" alt="Neha Singh" loading="lazy"/>
+            <div>Neha Singh<small>Lucknow, UP </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>The BBD Whey Water packaging looks refreshing and modern. A very interesting beverage concept for people who enjoy fitness-oriented products.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Vikram+Mehta&background=c8962e&color=110c07" alt="Vikram Mehta" loading="lazy"/>
+            <div>Vikram Mehta<small>Mumbai, Maharashtra </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>Bee Blessed Raw Organic Honey has beautiful packaging. I really appreciate the focus on natural food products and nutrition.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Ritika+Gupta&background=c8962e&color=110c07" alt="Ritika Gupta" loading="lazy"/>
+            <div>Ritika Gupta<small>Chandigarh</small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>Really like the BBD product range! From peanut butter to multigrain atta, the brand has some interesting options for everyday nutrition.</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Arjun+Reddy&background=c8962e&color=110c07" alt="Arjun Reddy" loading="lazy"/>
+            <div>Arjun Reddy<small>Hyderabad, Telangana </small></div>
+        </div>
+    </div>
+
+    <div class="lg-quote">
+        <span class="st">★★★★★</span>
+        <p>A refreshing brand identity with a beautiful nutrition-focused product collection. The combination of quality presentation and variety stands out!</p>
+        <div class="lg-who">
+            <img src="https://ui-avatars.com/api/?name=Kavita+Joshi&background=c8962e&color=110c07" alt="Kavita Joshi" loading="lazy"/>
+            <div>Kavita Joshi<small>Pune, Maharashtra </small></div>
+        </div>
+    </div>
+
+</div>
+
+    </div>
+    <script>
+        (function () {
+            var track = document.getElementById('lgRevTrack');
+            if (!track) { return; }
+            Array.from(track.children).forEach(function (card) {
+                var copy = card.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                track.appendChild(copy);
+            });
+            track.classList.add('run');
+        })();
+    </script>
+                   </section>
+
+
+                    <section class="lg-sec lg-paper">
+                        <div class="lg-wrap lg-faq-g">
+                            <div class="lg-left lg-rv">
+                                <span class="lg-eyebrow lg-left">FAQ</span>
+                                <h2>Questions, <em>answered</em></h2>
+                                <p>Quick answers about our organic products. Need more? We are one message away.</p>
+                                <a href="contact_us.html" class="lg-btn lg-btn-line">Ask us anything <span>→</span></a>
+                            </div>
+                            <div class="accordion lg-rv" id="faqAccordion" style="--d:120ms">
+
+                            </div>
+                        </div>
+                    </section>
+
+
+                    <section class="lg-cta-sec">
+                        <div class="lg-wrap">
+                            <div class="lg-banner lg-rv">
+                                <svg class="lg-drip-top" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice"
+                                    aria-hidden="true">
+                                    <path fill="url(#lgHg)"
+                                        d="M0 0H1440V26C1380 40 1330 18 1260 30S1120 44 1040 28S880 16 800 32S640 46 560 28S400 18 320 34S160 44 80 28S20 22 0 30Z">
+                                    </path>
+
+                                    <path class="lg-drip" fill="url(#lgHg)" d="M200 14 h26 v60 a13 13 0 0 1 -26 0 z"
+                                        style="--t:5.5s"></path>
+
+                                    <path class="lg-drip" fill="url(#lgHg)" d="M520 14 h26 v90 a13 13 0 0 1 -26 0 z"
+                                        style="--t:6s"></path>
+
+                                    <path class="lg-drip" fill="url(#lgHg)" d="M860 14 h26 v55 a13 13 0 0 1 -26 0 z"
+                                        style="--t:4.8s"></path>
+
+                                    <path class="lg-drip" fill="url(#lgHg)" d="M1180 14 h26 v80 a13 13 0 0 1 -26 0 z"
+                                        style="--t:5.2s"></path>
+
+                                </svg>
+                                <div class="lg-pack lg-pack-choco" aria-hidden="true">
+                                    <div class="lg-pack-body"><small>BBD</small><b>FitBite</b><i>Choco Crunchy</i><svg
+                                            viewBox="0 0 40 64">
+                                            <use href="#lgPeanut"></use>
+                                        </svg><em>UNDER ₹10</em></div><span class="bot"></span>
+                                </div>
+                                <div class="lg-pack lg-pack-classic" aria-hidden="true">
+                                    <div class="lg-pack-body"><small>BBD</small><b>FitBite</b><i>Classic Crunchy</i><svg
+                                            viewBox="0 0 40 64">
+                                            <use href="#lgPeanut"></use>
+                                        </svg><em>UNDER ₹10</em></div><span class="bot"></span>
+                                </div>
+                                <span class="lg-eyebrow" style="position:relative">Join the ritual</span>
+                                <h2 style="margin-top:20px">Taste the difference of <em>honest</em> nutrition.</h2>
+                                <p>Discover considered everyday nutrition, with the convenience of FitBite in a
+                                    pocket-sized pack for under ₹10.</p>
+                                <div class="lg-cta">
+                                    <a href="/shop" class="lg-btn">Start shopping <span>→</span></a>
+                                    <a href="diet-plan.html" class="lg-btn lg-btn-ghost">Get a diet plan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <script>
+                    (function () {
+                        var root = document.getElementById('lgRoot');
+                        if (!root) { return; }
+
+                        /* ---- Newton's cradle preloader ---- */
+                        var loader = document.getElementById('lgLoader');
+                        var t0 = Date.now();
+                        var hidden = false;
+                        function hideLoader() {
+                            if (hidden || !loader) { return; }
+                            hidden = true;
+                            var wait = Math.max(0, 2600 - (Date.now() - t0));
+                            setTimeout(function () {
+                                loader.classList.add('done');
+                                setTimeout(function () {
+                                    if (loader.parentNode) { loader.parentNode.removeChild(loader); }
+                                }, 1100);
+                            }, wait);
+                        }
+                        if (document.readyState === 'complete') { hideLoader(); }
+                        else { window.addEventListener('load', hideLoader); }
+
+                        /* ---- reveal on scroll ---- */
+                        var els = root.querySelectorAll('.lg-rv');
+                        if ('IntersectionObserver' in window) {
+                            root.classList.add('lg-js');
+                            var io = new IntersectionObserver(function (entries) {
+                                entries.forEach(function (e) {
+                                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                                });
+                            }, { threshold: 0.12 });
+                            els.forEach(function (el) { io.observe(el); });
+
+                            /* ---- count-up numbers ---- */
+                            var counters = root.querySelectorAll('[data-count]');
+                            var co = new IntersectionObserver(function (entries) {
+                                entries.forEach(function (e) {
+                                    if (!e.isIntersecting) { return; }
+                                    co.unobserve(e.target);
+                                    var el = e.target;
+                                    var end = parseFloat(el.getAttribute('data-count'));
+                                    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+                                    var suf = el.getAttribute('data-suf') || '';
+                                    var start = null;
+                                    function step(ts) {
+                                        if (!start) { start = ts; }
+                                        var p = Math.min((ts - start) / 1800, 1);
+                                        var v = end * (1 - Math.pow(1 - p, 3));
+                                        el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + suf;
+                                        if (p !== 1) { requestAnimationFrame(step); }
+                                    }
+                                    requestAnimationFrame(step);
+                                });
+                            }, { threshold: 0.6 });
+                            counters.forEach(function (c) { co.observe(c); });
+                        }
+
+                        /* ---- FitBite flavour switch ---- */
+                        var packs = document.getElementById('lgPacks');
+                        var tabs = root.querySelectorAll('.lg-tab');
+                        var flavs = root.querySelectorAll('.lg-flav');
+                        tabs.forEach(function (tb) {
+                            tb.addEventListener('click', function () {
+                                var f = tb.getAttribute('data-f');
+                                if (packs) { packs.setAttribute('data-active', f); }
+                                tabs.forEach(function (x) { x.classList.toggle('on', x === tb); });
+                                flavs.forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-f') === f); });
+                            });
+                        });
+
+                        /* ---- hero mouse parallax ---- */
+                        var hero = document.getElementById('lgHero');
+                        var canHover = window.matchMedia('(hover: hover)').matches;
+                        if (hero) {
+                            if (canHover) {
+                                hero.addEventListener('mousemove', function (e) {
+                                    var r = hero.getBoundingClientRect();
+                                    hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+                                    hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+                                });
+                            }
+                        }
+                    })();
+                </script>
+
+            </div>
+        </main>
+
+        <link rel="stylesheet" href="../static/src/css/footer.css">
+        <footer class="iron-footer">
+            <div class="foot-cta">
+                <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <h2>Join the BBD family</h2>
+                    <a href="contact_us.html" class="iron-btn" data-magnetic="1">Talk to us</a>
+                </div>
+            </div>
+            <div class="container foot-main">
+                <div class="row g-5">
+                    <div class="col-lg-4 text-center text-lg-start">
+                        <img src="../static/src/images/logo.webp" alt="BBD Logo" class="foot-logo">
+                        <p>Organic nutrition and recovery essentials for powerlifters and everyday athletes.</p>
+                    </div>
+                    <div class="col-6 col-lg-2 offset-lg-1">
+                        <h3>Explore</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="footer-link">Home</a></li>
+                            <li><a href="/shop" class="footer-link">Shop</a></li>
+                            <li><a href="diet-plan.html" class="footer-link">Diet Plan</a></li>
+                            <li><a href="about_us.html" class="footer-link">About</a></li>
+                            <li><a href="contact_us.html" class="footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <h3>Follow</h3>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/story.php?story_fbid=122199842336279523&amp;substory_index=1466913731198550&amp;lid=61558385709380&amp;rdid=URLw71Lhn1BDqgzr#"
+                                class="social-icon-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/bbd_health_nutrition/?utm_source=qr&amp;igsh=ZDNqbmltMGgyamdl#"
+                                class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com/@bbdhealthynutrition?si=mXDvLvdwzWlH7W7K"
+                                class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <h3>Developed by</h3>
+                        <a href="https://techchromosome.com/" class="footer-link d-inline-flex align-items-center gap-2"
+                            target="_blank" rel="noopener">
+                            <img src="../static/src/images/tech_chromosome_logo.png" alt=""
+                                style="width:36px;height:36px"> Tech Chromosome
+                        </a>
+                    </div>
+                </div>
+                <div class="copyright-section">
+                    <p class="copyright-text mb-0">© 2025 BBD. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+
+        <div id="cradle" class="cradle" role="button" tabindex="0" aria-label="Scroll progress. Activate to go to top">
+            <div class="cr-frame">
+                <span class="cr-ball b1"></span><span class="cr-ball b2"></span><span class="cr-ball b3"></span><span
+                    class="cr-ball b4"></span><span class="cr-ball b5"></span>
+            </div>
+            <small id="cradlePct">0%</small>
+        </div>
+        <script src="../static/src/js/site.js"></script>
+        <script src="../static/src/js/page_loader.js"></script>
+
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo noupdate="1">
+
+    <!-- Set to True to show the "will expire on <date>" notice on the home screen,
+         and to lock the home screen once bit-database-expiration-date has passed. -->
+    <record id="bit_database_expiration_param" model="ir.config_parameter">
+        <field name="key">bit-database-expiration</field>
+        <field name="value">False</field>
+    </record>
+
+    <!-- Date the database expires, entered as dd-mm-yyyy. Only used when
+         bit-database-expiration is True. The "dd-mm-yyyy" value below is
+         a placeholder — System Parameters has no real placeholder text, so it
+         doubles as the format hint; replace it with the real date. -->
+    <record id="bit_database_expiration_date_param" model="ir.config_parameter">
+        <field name="key">bit-database-expiration-date</field>
+        <field name="value">dd-mm-yyyy</field>
+    </record>
+
+    <!-- WhatsApp number contacted from the expiration notice/overlay, digits
+         only with country code (e.g. 91XXXXXXXXXX, no +/spaces/dashes).
+         Replace the placeholder below with the real number. -->
+    <record id="bit_database_expiration_contact_number_param" model="ir.config_parameter">
+        <field name="key">bit-database-expiration-contact-number</field>
+        <field name="value">919219672375</field>
+    </record>
+
+    <!-- Business name shown in the "Click here to contact ___" link. -->
+    <record id="bit_database_expiration_contact_name_param" model="ir.config_parameter">
+        <field name="key">bit-database-expiration-contact-name</field>
+        <field name="value">Bitoze</field>
+    </record>
+
+</odoo>

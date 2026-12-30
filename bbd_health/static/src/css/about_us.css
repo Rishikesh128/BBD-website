@@ -1,0 +1,49 @@
+.abx{--ink:#171b16;--deep:#202820;--gold:#b49a6a;--gold2:#e0cfaa;background:#f5f2ea;color:var(--ink);font-family:Mulish,sans-serif;line-height:1.6;overflow:clip}
+.abx h1,.abx h2,.abx h3{font-family:Marcellus,serif;line-height:1.15;margin:0 0 12px;color:inherit}
+.abx h1{font-size:clamp(2.4rem,5vw,4.4rem)}
+.abx h2{font-size:clamp(1.8rem,3vw,2.6rem)}
+.abx section{padding:48px 22px}
+.abx .box{max-width:1140px;margin:auto}
+.abx .center{text-align:center}
+.abx .dark{background:var(--deep);color:#f5f1e7}
+.abx .eye{font-size:.7rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.abx .btn-g{display:inline-block;margin:8px;padding:12px 26px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:700}
+
+.abx .sky{--p:1;position:relative;overflow:hidden;color:#fff;background:linear-gradient(#5b3a5e,#b4533f 55%,#d98a3d)}
+.abx .night{position:absolute;inset:0;background:linear-gradient(#0c1024,#2a1c38 60%,#5a2a2c);opacity:calc(var(--p)*.85)}
+.abx .sun{position:absolute;left:50%;top:calc(4% + var(--p)*78%);width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(#fff3c4,#ffb347 55%,rgba(255,110,60,0) 72%)}
+.abx .sky .box{position:relative;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.abx .walk{display:flex;align-items:stretch;gap:8px;margin:28px 0}
+.abx .step{flex:1;padding:18px 14px;text-align:center;border-radius:18px;background:rgba(20,16,28,.55);border:1px solid rgba(255,255,255,.25);transition:opacity .6s,transform .6s}
+.abx .step b{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 10px;border-radius:50%;background:var(--gold2);color:var(--ink);text-shadow:none}
+.abx .step h3{font-size:1.15rem}
+.abx .step p{font-size:.85rem;margin:0}
+.abx .arr{align-self:center;font-size:1.6rem;color:var(--gold2);transition:opacity .5s,transform .5s}
+.abx.js .step{opacity:0;transform:translateY(40px) scale(.9)}
+.abx.js .arr{opacity:0;transform:translateX(-16px)}
+.abx.js .step.on,.abx.js .arr.on{opacity:1;transform:none}
+.abx .map{display:block;max-width:760px;margin:auto}
+.abx .map img{width:100%;border-radius:20px;box-shadow:0 30px 60px -20px #000}
+
+.abx .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.abx .card{background:#fff;padding:26px;border-radius:18px;border:1px solid #e4dcc9}
+
+.abx .team{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;margin-top:24px;perspective:1100px}
+.abx .mem{position:relative;flex:1 1 300px;max-width:420px;aspect-ratio:3/4;overflow:hidden;border-radius:26px;background:var(--deep);box-shadow:0 12px 0 #11160f,0 34px 40px -16px rgba(0,0,0,.6);transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .2s,box-shadow .3s}
+.abx .mem img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s}
+.abx .info{position:absolute;left:0;right:0;bottom:0;padding:70px 20px 26px;color:#fff;background:linear-gradient(transparent,rgba(17,22,15,.94) 55%);opacity:0;transform:translateY(100%);transition:opacity .4s,transform .5s}
+.abx .info h3{font-size:1.7rem;margin-bottom:6px}
+.abx .info small{color:var(--gold2);letter-spacing:.16em;text-transform:uppercase}
+.abx .mem:hover,.abx .mem:focus{box-shadow:0 16px 0 #11160f,0 50px 55px -18px rgba(0,0,0,.6)}
+.abx .mem:hover img,.abx .mem:focus img{transform:scale(1.08)}
+.abx .mem:hover .info,.abx .mem:focus .info{opacity:1;transform:none}
+@media(hover:none){.abx .info{opacity:1;transform:none}}
+
+.abx .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.abx details{background:#fff;border:1px solid #e4dcc9;border-radius:14px;overflow:hidden}
+.abx details[open]{grid-column:1/-1}
+.abx summary{cursor:pointer;padding:16px 20px;font:1.15rem Marcellus,serif}
+.abx details iframe{width:100%;height:460px;border:0}
+
+@media(max-width:900px){.abx .walk{flex-direction:column}.abx .arr{transform:rotate(90deg)}.abx.js .arr.on{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){.abx *{transition:none!important}}

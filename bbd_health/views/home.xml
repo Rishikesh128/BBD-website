@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<template id="bbd_home" inherit_id="website.homepage" name="BBD Home">
+<xpath expr="//t[@t-call='website.layout']" position="replace">
+<t t-call="website.layout">
+<t t-set="pageName" t-value="'homepage'"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&amp;family=Jost:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400..700;1,400..700&amp;family=Mulish:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/bbd_health/static/src/css/home_lux.css"/>
+<t t-set="img" t-value="'/bbd_health/static/src/images/'"/>
+<t t-set="fb_all" t-value="request.env['product.template'].sudo().search(['&amp;', ('is_published', '=', True), '|', ('name', 'ilike', 'fitbite'), ('name', 'ilike', 'fit bite')], limit=6)"/>
+<t t-set="fb_choco" t-value="fb_all.filtered(lambda p: 'choco' in (p.name or '').lower())[:1]"/>
+<t t-set="fb_classic" t-value="fb_all.filtered(lambda p: 'classic' in (p.name or '').lower())[:1]"/>
+
+<div class="lg" id="lgRoot">
+<svg class="lg-sprite" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="lgHg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd96e"/><stop offset=".55" stop-color="#e9a817"/><stop offset="1" stop-color="#b5700a"/></linearGradient>
+<linearGradient id="lgGoldG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#d9a83c"/><stop offset="1" stop-color="#7a4f10"/></linearGradient>
+<symbol id="lgPeanut" viewBox="0 0 40 64">
+<g fill="#7a431a"><ellipse cx="20" cy="17" rx="15" ry="17"/><ellipse cx="20" cy="45" rx="17" ry="19"/></g>
+<g fill="#e3b476"><ellipse cx="20" cy="17" rx="12.5" ry="14.5"/><ellipse cx="20" cy="45" rx="14.5" ry="16.5"/></g>
+<g fill="#b9843f"><circle cx="14" cy="13" r="1.3"/><circle cx="24" cy="19" r="1.3"/><circle cx="18" cy="24" r="1.1"/><circle cx="12" cy="42" r="1.3"/><circle cx="26" cy="40" r="1.3"/><circle cx="19" cy="50" r="1.3"/><circle cx="27" cy="52" r="1.1"/></g>
+</symbol>
+</defs></svg>
+
+<!-- LOADER -->
+<div class="lg-loader" id="lgLoader" aria-hidden="true"><div class="lg-loader-in">
+<div class="lg-cradle"><div class="lg-cradle-top"></div><div class="lg-cradle-post l"></div><div class="lg-cradle-post r"></div>
+<div class="lg-balls"><span class="lg-b lg-b1"></span><span class="lg-b lg-b2"></span><span class="lg-b lg-b3"></span><span class="lg-b lg-b4"></span><span class="lg-b lg-b5"></span></div>
+<div class="lg-cradle-base"></div></div>
+<div class="lg-loader-brand">BBD</div><div class="lg-loader-sub">Health &amp; Nutrition</div><div class="lg-loader-bar"><i></i></div>
+</div></div>
+
+<!-- HERO -->
+<section class="lg-hero" id="lgHero">
+<svg class="lg-drip-top" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path fill="url(#lgHg)" d="M0 0H1440V26C1380 40 1330 18 1260 30S1120 44 1040 28S880 16 800 32S640 46 560 28S400 18 320 34S160 44 80 28S20 22 0 30Z"/>
+<t t-foreach="[(120,70,5),(330,120,6),(560,50,4.5),(780,100,5.5),(1010,60,6.5),(1180,130,5),(1350,80,4.8)]" t-as="d">
+<path class="lg-drip" fill="url(#lgHg)" t-attf-d="M#{d[0]} 14 h26 v#{d[1]} a13 13 0 0 1 -26 0 z" t-attf-style="--t:#{d[2]}s"/>
+<circle class="lg-dropfall" r="5" fill="url(#lgHg)" t-att-cx="d[0] + 13" t-att-cy="d[1] + 26" t-attf-style="--d:#{d_index * 0.9}s;--t:#{d[2] + 1}s"/>
+</t>
+</svg>
+<div class="lg-dust" aria-hidden="true"><t t-foreach="range(16)" t-as="k"><i t-attf-style="--x:#{(k * 37 + 8) % 96}%;--s:#{3 + (k % 4) * 2}px;--t:#{9 + (k % 5) * 2}s;--d:-#{k * 1.4}s"></i></t></div>
+<div class="lg-wrap lg-hero-grid">
+<div class="lg-hero-copy">
+<span class="lg-kicker"><span class="lg-diamond"></span> Certified organic · Small batch</span>
+<h1 class="lg-h1"><span class="ln"><span>Every Spoon,</span></span><span class="ln"><span>a golden</span></span><span class="ln"><span><em>ritual.</em></span></span></h1>
+<p class="lg-hero-p">An exquisite collection for life’s everyday rituals, from raw, golden honey and indulgent peanut butter to wholesome plant-based favourites and FitBite, our little luxury made to travel with you.</p>
+<div class="lg-cta"><a href="/shop" class="lg-btn">Shop the collection <span>→</span></a><a href="/shop?search=fitbite" class="lg-btn lg-btn-ghost">Meet FitBite</a></div>
+<div class="lg-hero-stats">
+<div><b data-count="4.8" data-dec="1">4.8</b><span>Average rating</span></div>
+<div><b data-count="12000" data-suf="+">12,000+</b><span>Happy customers</span></div>
+<div><b data-count="100" data-suf="%">100%</b><span>Certified organic</span></div>
+</div>
+</div>
+<div class="lg-hero-vis">
+<div class="lg-arch"><div class="lg-arch-in"><img t-attf-src="#{img}header_home_curve.png" alt="BBD organic honey and peanut butter"/></div></div>
+<div class="lg-ring" aria-hidden="true">
+<svg viewBox="0 0 160 160"><defs><path id="lgRingPath" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#lgRingPath" textLength="384" lengthAdjust="spacing">FITBITE · JUST ₹10 · CRUNCHY · </textPath></text></svg>
+<div class="lg-ring-core"><div><b>Fit<br/>Bite</b><small>Just ₹10</small></div></div>
+</div>
+<div class="lg-glass lg-g1"><b>4.8</b><span class="st">★★★★★</span><span>Loved by lifters</span></div>
+</div>
+</div>
+<div class="lg-scroll"><span>Scroll</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="lg-marq" aria-hidden="true"><div>
+<t t-foreach="range(2)" t-as="k"><t t-foreach="['FitBite · just ₹10','Raw Organic honey','Natural Honey','Chocolate Crunchy CoreFit','Classic Crunchy CoreFit','Whey water','Tofu','Multigrain aata']" t-as="m"><span t-esc="m"/></t></t>
+</div></div>
+
+<!-- PANTRY -->
+<section class="lg-sec lg-fit"><div class="lg-wrap">
+<div class="lg-head lg-rv"><span class="lg-eyebrow">The BBD Pantry</span><h2>Good Products, made to be <em>savoured.</em></h2><p>From golden honey to hearty grains, discover essentials chosen for your everyday rituals.</p></div>
+<div class="lg-mosaic">
+<t t-foreach="[
+('pb','/shop/category/peanut-butter-18','Core%20Fit%20Peanut%20Butter%20Duo.png','CoreFit','Peanut','Butter','Roasted richness with a generous crunch.',['Classic Crunchy','Chocolate Crunchy']),
+('fit','/shop?search=fitbite','FITBITE%20Peanut%20Butter%20Duo%20Advertisement.png','Just ₹10','Fit','Bite','A pocket-sized indulgence for busy days.',['Classic Crunchy','Chocolate Crunchy']),
+('honey','/shop/category/honey-19','BBD%20Honey%20Wellness%20Collection.png','From the forests','Golden','Honey','Nature’s sweetness, gracefully gathered.',['Raw Organic','Natural']),
+('tofu','/shop/category/tofu-21','BBD%20Tofu_%20Plant-Based%20Goodness.png','Plant protein','Fresh','Tofu','Delicate, versatile and wholesome.',[]),
+('whey','/shop/category/whey-watar-22','BBD%20Whey%20Water%20Splash%20Advertisement.png','Refreshment','Whey','Water','A light, refreshing addition to your day.',[]),
+('atta','/shop/category/multi-grain-aata-20','BBD%20Multigrain%20Atta%20Nutrition%20Packaging.png','Everyday staple','Multigrain','Atta','Hearty grains for honest home cooking.',[])]" t-as="c">
+<a t-att-href="c[1]" t-attf-class="lg-mt lg-mt-#{c[0]} lg-rv">
+<img t-attf-src="#{img}#{c[2]}" t-attf-alt="#{c[4]} #{c[5]}" loading="lazy"/>
+<div class="lg-mt-text">
+<small t-esc="c[3]"/>
+<h3><t t-esc="c[4]"/><t t-if="c[0] != 'fit'"> </t><em t-esc="c[5]"/></h3>
+<p t-esc="c[6]"/>
+<span t-if="c[7]"><t t-foreach="c[7]" t-as="f"><i t-esc="f"/></t></span>
+</div>
+</a>
+</t>
+</div>
+</div></section>
+
+<!-- FITBITE -->
+<section class="lg-sec lg-fit" id="fitbite"><div class="lg-wrap lg-fit-grid">
+<div class="lg-stage lg-rv">
+<div class="lg-rays"></div><div class="lg-disc"></div>
+<t t-foreach="range(6)" t-as="k"><svg class="lg-pn" viewBox="0 0 40 64" aria-hidden="true" t-attf-style="--x:#{8 + k * 15}%;--t:#{8 + (k % 3) * 2}s;--d:-#{k * 1.7}s"><use href="#lgPeanut"/></svg></t>
+<div class="lg-packs" id="lgPacks" data-active="choco">
+<div class="lg-pack lg-pack-choco lg-pack-photo"><img t-attf-src="#{img}choco_fitbite.png" alt="FitBite Choco Crunchy"/></div>
+<div class="lg-pack lg-pack-classic lg-pack-photo"><img t-attf-src="#{img}classic_fitbite.png" alt="FitBite Classic Crunchy"/></div>
+</div>
+<div class="lg-coin"><div><small>Only</small><b>Just ₹10</b><small>Per FitBite</small></div></div>
+</div>
+<div class="lg-fit-copy lg-rv" style="--d:120ms">
+<div class="lg-badge-row"><span class="lg-chip g">Most loved</span><span class="lg-chip">Only at BBD</span></div>
+<h2>FitBite. The <em>₹10</em> peanut butter you will actually carry.</h2>
+<p>Our most unique creation: real crunchy peanut butter, made small, made affordable and made for the gym bag. Grab one between sets, after the lift or whenever the craving hits.</p>
+<div class="lg-tabs" role="tablist"><button class="lg-tab on" type="button" data-f="choco">Choco Crunchy</button><button class="lg-tab" type="button" data-f="classic">Classic Crunchy</button></div>
+<div class="lg-flav on" data-f="choco"><h3>Choco <em>Crunchy</em></h3><p>Deep cocoa wrapped around roasted peanut crunch. Dessert-grade indulgence that still belongs in a training day.</p>
+<a class="lg-btn" t-att-href="('/shop/product/%s' % slug(fb_choco)) if fb_choco else '/shop?search=fitbite'">Get Choco Crunchy <span>→</span></a></div>
+<div class="lg-flav" data-f="classic"><h3>Classic <em>Crunchy</em></h3><p>Pure roasted-peanut flavour with a proper crunch. Peanut butter the way it was always meant to taste.</p>
+<a class="lg-btn" t-att-href="('/shop/product/%s' % slug(fb_classic)) if fb_classic else '/shop?search=fitbite'">Get Classic Crunchy <span>→</span></a></div>
+<ul class="lg-fit-feat"><li>Just ₹10 a pack</li><li>Two crunchy flavours</li><li>Gym-bag ready</li><li>Crunch in every bite</li></ul>
+</div>
+</div></section>
+
+<!-- SIGNATURE DUO -->
+<section class="lg-sec lg-dark lg-rit"><div class="lg-wrap">
+<div class="lg-head lg-rv"><span class="lg-eyebrow">The Signature Duo</span><h2>Two classics, made to be <em>savoured.</em></h2><p>One rich and roasted, the other golden and wild. Each brings its own pleasure to your table.</p></div>
+<div class="lg-el-grid">
+<article class="lg-panel lg-panel-pb lg-film lg-rv">
+<div class="lg-video"><video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="/bbd_health/static/src/images/peanut-poster.webp" aria-label="Peanut butter being swirled and spread"><source src="/bbd_health/static/src/videos/corefit_video.mp4" type="video/mp4"/></video></div>
+<div class="lg-film-text"><span class="lg-tag">For your active hours</span><h3>Crunchy <em>Peanut Butter</em></h3>
+<p>Slow-roasted character, a velvety body and a generous crunch. A hearty companion for training days and unhurried breakfasts alike.</p>
+<ul class="lg-ticks"><li>A satisfying source of protein and healthy fats</li><li>A wholesome spoonful after your workout</li><li>Luxurious on warm toast or blended into smoothies</li></ul>
+<a href="/shop/category/peanut-butter-18" class="lg-btn">Discover peanut butter <span>→</span></a></div>
+</article>
+<article class="lg-panel lg-panel-hn lg-film lg-rv" style="--d:140ms">
+<div class="lg-video"><video autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" preload="metadata" poster="/bbd_health/static/src/images/honey-poster.webp" aria-label="Golden honey pouring into a glass jar"><source src="/bbd_health/static/src/videos/honey_video.mp4" type="video/mp4"/></video></div>
+<div class="lg-film-text"><span class="lg-tag">For your quiet rituals</span><h3>Raw Organic <em>Honey</em></h3>
+<p>Unhurried and golden, gathered from the forests of Uttarakhand and Patalkot, and bottled with its natural character intact.</p>
+<ul class="lg-ticks"><li>Certified organic, harvested from wild forests</li><li>A graceful, natural sweetness for every day</li><li>Exquisite in warm water, tea or a morning bowl</li></ul>
+<a href="/shop/category/honey-19" class="lg-btn">Discover honey <span>→</span></a></div>
+</article>
+</div>
+</div></section>
+
+<!-- WHY -->
+<section class="lg-sec lg-why"><div class="lg-wrap">
+<div class="lg-head lg-rv"><span class="lg-eyebrow">Why BBD Health &amp; Nutrition</span><h2>Made for everyday <em>wellbeing</em></h2><p>A thoughtful approach to product quality, useful nutrition and everyday routines.</p></div>
+<div class="lg-why-g">
+<t t-foreach="[('Certified Organic','We focus on ingredient transparency and clear product information, so you can make a more informed choice.'),('Sustainable Practices','We value responsible sourcing and continually work to make better choices across our products.'),('Expert Formulations','A considered range for active routines, everyday meals and balanced lifestyles.'),('Customer Satisfaction','A customer-first experience, with clear product details and support when you need it.')]" t-as="f">
+<div class="lg-why-i lg-rv" t-attf-style="--d:#{f_index * 100}ms"><span>0<t t-esc="f_index + 1"/></span><h3 t-esc="f[0]"/><p t-esc="f[1]"/></div>
+</t>
+</div>
+</div></section>
+
+<!-- RITUAL -->
+<section class="lg-sec lg-dark lg-rit">
+<div class="lg-outline" aria-hidden="true"><div><t t-foreach="range(4)" t-as="k"><span>FUEL · FLOURISH · REPEAT ·</span></t></div></div>
+<div class="lg-wrap">
+<div class="lg-head lg-rv"><span class="lg-eyebrow">The Art of Fuelling</span><h2>The athlete’s <em>ritual</em></h2><p>Thoughtful nourishment for every chapter of your training, from the first lift to the final, hard-earned repetition.</p></div>
+<div class="lg-steps">
+<t t-foreach="[('The prelude','Golden energy','Begin with a spoonful of raw honey, a graceful, natural sweetness to accompany you into your session.','Raw Organic Honey || Natural Honey'),('The interlude','Effortless indulgence','Pause and savour FitBite: rich, crunchy peanut butter, elegantly portioned for life in motion, at just ₹10.','FitBite · Chocolate Crunchy or Classic Crunchy'),('The finale','Restorative pleasure','Conclude with velvety peanut butter and chilled whey water, a satisfying reward for your dedication.','CoreFit Peanut Butter + Whey Water')]" t-as="s">
+<div class="lg-step lg-rv" t-attf-style="--d:#{s_index * 120}ms"><div class="lg-step-n" t-esc="s_index + 1"/><small t-esc="s[0]"/><h3 t-esc="s[1]"/><p t-esc="s[2]"/><b t-esc="s[3]"/></div>
+</t>
+</div>
+</div>
+</section>
+
+<!-- WHEY -->
+<section class="lg-sec lg-paper"><div class="lg-wrap lg-split">
+<div class="lg-rv"><div class="lg-frame"><img t-attf-src="#{img}BBD%20Whey%20Water%20Splash%20Advertisement.png" alt="A bottle of BBD whey water" loading="lazy"/><div class="lg-glass"><b>Whey Water</b><span>Immunity &amp; recovery</span></div></div></div>
+<div class="lg-rv" style="--d:140ms">
+<span class="lg-eyebrow lg-left">Spotlight</span><h2>A lighter way to enjoy <em>whey water</em></h2>
+<p>A versatile by-product of dairy-making, whey water can be enjoyed in different ways. Explore the product details and nutrition information to see whether it fits your routine.</p>
+<ul class="lg-ticks"><li>A refreshing addition to your daily routine</li><li>Use chilled or as suggested on the product label</li><li>Check the nutrition panel for serving information</li></ul>
+<a href="/shop/category/whey-watar-22" class="lg-btn">Try whey water <span>→</span></a>
+</div>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="lg-sec lg-rev">
+<div class="lg-wrap">
+<div class="lg-head lg-rv"><span class="lg-eyebrow">Reviews</span><h2>Loved, crafted and <em>savoured</em></h2></div>
+<div class="lg-review-proof lg-rv"><div><b>12,000+</b><span>Happy customers</span></div><i></i><div><b>4.8<span class="lg-proof-outof">/5</span></b><span>Average customer rating</span></div></div>
+</div>
+<div class="lg-flowrev"><div class="lg-flowrev-track" id="lgRevTrack">
+<div class="lg-quote"><span class="st">★★★★★</span><p>I'm absolutely loving the products from BBD Health &amp; Nutrition! The chocolate crunchy peanut butter is a game-changer. Now it's my go-to post-workout treat. Keep crushing it, BBD!</p><div class="lg-who"><img t-attf-src="#{img}rev1.webp" alt="Satendra Shrivas" loading="lazy"/><div>Satendra Shrivas<small>Verified customer</small></div></div></div>
+<t t-foreach="[('Golden Honey','Raw forest honey from Uttarakhand and Patalkot.'),('Classic Crunchy','Rich roasted peanuts with a satisfying crunch.'),('Chocolate Crunchy','Chocolate indulgence meets roasted peanut crunch.'),('FitBite','A little pocket of pleasure at just ₹10.'),('Fresh Tofu','Delicate, versatile and made for home cooking.'),('Multigrain Atta','Wholesome grains for comforting everyday rotis.')]" t-as="h">
+<div class="lg-quote"><p t-esc="h[1]"/><div class="lg-who" t-esc="h[0]"/></div>
+</t>
+</div></div>
+</section>
+
+<!-- FAQ -->
+<section class="lg-sec lg-paper"><div class="lg-wrap lg-faq-g">
+<div class="lg-left lg-rv"><span class="lg-eyebrow lg-left">FAQ</span><h2>Questions, <em>answered</em></h2><p>Quick answers about our organic products. Need more? We are one message away.</p><a href="/contact_us" class="lg-btn lg-btn-line">Ask us anything <span>→</span></a></div>
+<div class="accordion lg-rv" id="faqAccordion" style="--d:120ms">
+<t t-foreach="[('Is your honey organic?','Our honey range includes products sourced from Uttarakhand and Patalkot. Please check each product page for its specific origin and certifications.'),('Is whey water safe for all?','Suitability depends on the ingredients and your dietary needs. Please review the label, especially if you are lactose intolerant.'),('What are the benefits of BBD peanut butter?','Peanut butter can be enjoyed on toast, in smoothies or as a convenient snack. Check the nutrition panel for protein, fat, sugar and serving information.'),('Are BBD products certified?','Certifications vary by product. Please refer to the individual product page and packaging.'),('Does whey water have antioxidant properties?','Please refer to the ingredient list and nutrition panel for verified nutritional information.'),('Are BBD products safe for all?','Please review the ingredients and label instructions. If you have a specific dietary concern, consult a qualified healthcare professional.'),('Does multigrain atta help manage diabetes?','Multigrain atta is a food product, not a treatment for diabetes. Please consult your healthcare professional for individual dietary advice.')]" t-as="q">
+<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" t-attf-data-bs-target="#faq#{q_index}" t-esc="q[0]"/></h3>
+<div t-attf-id="faq#{q_index}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" t-esc="q[1]"/></div></div>
+</t>
+</div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="lg-cta-sec"><div class="lg-wrap"><div class="lg-banner lg-rv">
+<svg class="lg-drip-top" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path fill="url(#lgHg)" d="M0 0H1440V26C1380 40 1330 18 1260 30S1120 44 1040 28S880 16 800 32S640 46 560 28S400 18 320 34S160 44 80 28S20 22 0 30Z"/>
+<t t-foreach="[(200,60,5.5),(520,90,6),(860,55,4.8),(1180,80,5.2)]" t-as="d"><path class="lg-drip" fill="url(#lgHg)" t-attf-d="M#{d[0]} 14 h26 v#{d[1]} a13 13 0 0 1 -26 0 z" t-attf-style="--t:#{d[2]}s"/></t>
+</svg>
+<t t-foreach="[('choco','Choco Crunchy'),('classic','Classic Crunchy')]" t-as="p">
+<div t-attf-class="lg-pack lg-pack-#{p[0]}" aria-hidden="true"><div class="lg-pack-body"><small>BBD</small><b>FitBite</b><i t-esc="p[1]"/><svg viewBox="0 0 40 64"><use href="#lgPeanut"/></svg><em>JUST ₹10</em></div><span class="bot"></span></div>
+</t>
+<span class="lg-eyebrow" style="position:relative">Join the ritual</span>
+<h2 style="margin-top:20px">Taste the difference of <em>honest</em> nutrition.</h2>
+<p>Discover considered everyday nutrition, with the convenience of FitBite in a pocket-sized pack for just ₹10.</p>
+<div class="lg-cta"><a href="/shop" class="lg-btn">Start shopping <span>→</span></a><a href="/diet-plan" class="lg-btn lg-btn-ghost">Get a diet plan</a></div>
+</div></div></section>
+</div>
+
+<script>
+(function () {
+    var root = document.getElementById('lgRoot');
+    if (!root) { return; }
+
+    var loader = document.getElementById('lgLoader');
+    var t0 = Date.now(), hidden = false;
+    function hideLoader() {
+        if (hidden || !loader) { return; }
+        hidden = true;
+        setTimeout(function () {
+            loader.classList.add('done');
+            setTimeout(function () { loader.remove(); }, 1100);
+        }, Math.max(0, 2600 - (Date.now() - t0)));
+    }
+    if (document.readyState === 'complete') { hideLoader(); }
+    else { window.addEventListener('load', hideLoader); }
+
+    var track = document.getElementById('lgRevTrack');
+    if (track) {
+        Array.from(track.children).forEach(function (card) {
+            var copy = card.cloneNode(true);
+            copy.setAttribute('aria-hidden', 'true');
+            track.appendChild(copy);
+        });
+        track.classList.add('run');
+    }
+
+    if ('IntersectionObserver' in window) {
+        root.classList.add('lg-js');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        root.querySelectorAll('.lg-rv').forEach(function (el) { io.observe(el); });
+
+        var co = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) { return; }
+                co.unobserve(e.target);
+                var el = e.target;
+                var end = parseFloat(el.getAttribute('data-count'));
+                var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+                var suf = el.getAttribute('data-suf') || '';
+                var start = null;
+                function step(ts) {
+                    if (!start) { start = ts; }
+                    var p = Math.min((ts - start) / 1800, 1);
+                    var v = end * (1 - Math.pow(1 - p, 3));
+                    el.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + suf;
+                    if (p !== 1) { requestAnimationFrame(step); }
+                }
+                requestAnimationFrame(step);
+            });
+        }, { threshold: 0.6 });
+        root.querySelectorAll('[data-count]').forEach(function (c) { co.observe(c); });
+    }
+
+    var packs = document.getElementById('lgPacks');
+    var tabs = root.querySelectorAll('.lg-tab');
+    var flavs = root.querySelectorAll('.lg-flav');
+    tabs.forEach(function (tb) {
+        tb.addEventListener('click', function () {
+            var f = tb.getAttribute('data-f');
+            if (packs) { packs.setAttribute('data-active', f); }
+            tabs.forEach(function (x) { x.classList.toggle('on', x === tb); });
+            flavs.forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-f') === f); });
+        });
+    });
+
+    var hero = document.getElementById('lgHero');
+    if (hero) {
+        if (window.matchMedia('(hover: hover)').matches) {
+            hero.addEventListener('mousemove', function (e) {
+                var r = hero.getBoundingClientRect();
+                hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+                hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+            });
+        }
+    }
+})();
+</script>
+</t>
+</xpath>
+</template>
+</odoo>

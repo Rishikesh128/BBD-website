@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="bbd_header" inherit_id="website.layout" name="BBD Iron Header">
+        <xpath expr="//header" position="replace">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+            <link rel="stylesheet" href="/bbd_health/static/src/css/header.css"/>
+            <div id="ironProgress"></div>
+            <div class="iron-announce" aria-hidden="true">
+                <div>
+                    <span>Free delivery on orders above ₹999</span>
+                    <span>Certified organic nutrition for lifters</span>
+                    <span>Whey water, peanut butter, honey and more</span>
+                    <span>Fuel the platform. Recover like a pro.</span>
+                </div>
+            </div>
+            <header class="iron-header" id="ironHeader">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="iron-row">
+                        <a class="iron-logo" href="/"><img src="/bbd_health/static/src/images/logo.webp" alt="BBD Health &amp; Nutrition"/></a>
+                        <nav class="iron-nav" aria-label="Main">
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path in ('', '/') else ''}" href="/">Home</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path.startswith('/shop') else ''}" href="/shop">Shop</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path.startswith('/event') else ''}" href="/event">Events</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/diet-plan' else ''}" href="/diet-plan">Diet Plan</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/about_us' else ''}" href="/about_us">About</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/contact_us' else ''}" href="/contact_us">Contact</a>
+                        </nav>
+                        <div class="iron-search iron-search-desk">
+                            <t t-call="website.website_search_box_input" _classes.f="mt8" search_type.f="products" action.f="/website/search"/>
+                        </div>
+                        <t t-set="is_connected" t-value="not user_id._is_public()"/>
+                        <t t-set="website_sale_cart_quantity" t-value="request.session.get('website_sale_cart_quantity', request.cart.cart_quantity) or 0"/>
+                        <div class="iron-actions ms-auto ms-lg-0">
+                            <t t-if="not is_connected">
+                                <a class="iron-icon d-none d-lg-grid" href="/web/login" aria-label="Sign in"><i class="fas fa-user"></i></a>
+                            </t>
+                            <t t-else="">
+                                <div class="dropdown d-none d-lg-block">
+                                    <a class="iron-icon" href="#" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false"><i class="fas fa-user"></i></a>
+                                    <ul class="dropdown-menu dropdown-menu-end iron-dd" style="z-index:10000">
+                                        <li><a class="dropdown-item" href="/my/account">Profile</a></li>
+                                        <li><a class="dropdown-item" href="/my/orders">Orders</a></li>
+                                        <li><a class="dropdown-item" href="/my/addresses">Addresses</a></li>
+                                        <li><a class="dropdown-item" href="/shop/wishlist">Wishlist</a></li>
+                                        <li><hr class="dropdown-divider"/></li>
+                                        <li><a class="dropdown-item" href="/web/session/logout?redirect=/">Logout</a></li>
+                                    </ul>
+                                </div>
+                            </t>
+                            <a href="/shop/cart" class="iron-icon" aria-label="Cart">
+                                <i class="fas fa-shopping-bag"></i>
+                                <sup t-attf-class="my_cart_quantity badge #{'d-none' if (website_sale_cart_quantity == 0) else ''}" t-out="website_sale_cart_quantity"
+                                     t-att-data-order-id="request.session.get('sale_order_id', None) if website_sale_cart_quantity else None"/>
+                            </a>
+                            <a href="/contact_us?type=partner" class="iron-btn d-none d-md-inline-flex"><i class="fas fa-handshake"></i> Sell With Us</a>
+                            <button class="iron-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainSidebar" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="iron-mobile-bar">
+                    <a class="iron-link" href="/">Home</a><a class="iron-link" href="/shop">Shop</a>
+                    <a class="iron-link" href="/event">Events</a><a class="iron-link" href="/diet-plan">Diet Plan</a>
+                    <a class="iron-link" href="/about_us">About</a><a class="iron-link" href="/contact_us">Contact</a>
+                </div>
+            </header>
+
+            <div class="offcanvas offcanvas-start iron-off" tabindex="-1" id="mainSidebar" aria-labelledby="mainSidebarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="mainSidebarLabel" style="font-family:var(--head);font-size:1.8rem">BBD Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <a class="iron-link" href="/">Home</a><a class="iron-link" href="/shop">Shop</a>
+                    <a class="iron-link" href="/event">Events</a><a class="iron-link" href="/diet-plan">Diet Plan</a>
+                    <a class="iron-link" href="/about_us">About</a><a class="iron-link" href="/contact_us">Contact</a>
+                    <hr/>
+                    <t t-if="not is_connected"><a href="/web/login" class="iron-btn">Sign In</a></t>
+                    <t t-else="">
+                        <a class="iron-link" href="/my/account">Profile</a><a class="iron-link" href="/my/orders">Orders</a>
+                        <a class="iron-link" href="/shop/wishlist">Wishlist</a>
+                        <a class="iron-link" href="/web/session/logout?redirect=/">Logout</a>
+                    </t>
+                    <div class="mt-4"><a href="/contact_us?type=partner" class="iron-btn"><i class="fas fa-handshake"></i> Sell With Us</a></div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

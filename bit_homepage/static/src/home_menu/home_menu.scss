@@ -1,0 +1,322 @@
+// Home menu background applied to body — always-on diagonal mesh pattern,
+// cool indigo-blue gradient top-left fading to slate bottom-right.
+// Stays visible everywhere a custom background image (below) doesn't cover.
+.o_bh_background {
+    background-color: #eef0f7;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(63, 81, 181, 0.07) 0px,
+            rgba(63, 81, 181, 0.07) 1px,
+            transparent 1px,
+            transparent 22px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(63, 81, 181, 0.07) 0px,
+            rgba(63, 81, 181, 0.07) 1px,
+            transparent 1px,
+            transparent 22px
+        ),
+        linear-gradient(
+            135deg,
+            #dbe1f8 0%,
+            #e6e9f5 30%,
+            #e9edf1 60%,
+            #dde3ea 100%
+        );
+    background-attachment: fixed;
+}
+
+// "Will expire on <date>" notice — floating card matching the mesh's cool
+// slate tone, same width as the app grid below it (both live in
+// .container), detached from the top bar with its own top margin.
+.o_bh_expiration_banner {
+    position: relative;
+    // Above the expired overlay below (z-index 5) so it — and its own link —
+    // stay visible and clickable even while the overlay is blocking the tiles.
+    z-index: 6;
+    background-color: #dde3ea;
+    color: #2c3550;
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 20px rgba(30, 40, 65, 0.18);
+}
+
+// Shared by the expiration banner and the expired lock overlay below
+.o_bh_expiration_contact_link {
+    color: #1a7a4c;
+
+    &:hover {
+        color: #14603b;
+    }
+}
+
+// "Your database has expired" notice — full-viewport overlay (below the
+// navbar), sitting above the app tiles (z-index 1). This is the sole
+// mechanism blocking interaction with the tiles once expired — a plain
+// pointer-events: auto layer at the view/CSS level, no JS-level click guards.
+.o_bh_expired_overlay {
+    position: fixed;
+    inset: 0;
+    top: calc(var(--o-navbar-height, 46px));
+    z-index: 5;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #a52714;
+    pointer-events: auto;
+    padding: 24px;
+
+    .fa-exclamation-triangle {
+        color: #d9534f;
+    }
+
+    h2 {
+        color: inherit;
+    }
+
+    p {
+        color: #6b6b6b;
+        max-width: 420px;
+    }
+}
+
+// Custom background image (General Settings > Bit Homepage).
+// Painted as a small logo pinned to the top-left corner, on top of the mesh
+// above (not the body background itself), and stays pinned strictly behind
+// the app tiles via z-index, regardless of DOM/paint order.
+.o_bh_custom_background {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: fixed;
+        top: calc(var(--o-navbar-height, 46px) + 24px);
+        left: 24px;
+        width: 200px;
+        height: 200px;
+        background-image: var(--o-bh-custom-bg-url);
+        background-repeat: no-repeat;
+        background-position: left top;
+        background-size: contain;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    // No corner logo on mobile: there's no room for it beside the app grid.
+    @include media-breakpoint-down(md) {
+        &::before {
+            content: none;
+            display: none;
+        }
+    }
+}
+
+// Global navbar theme — indigo-blue, applied across all backend pages (not
+// just the home menu), so the whole top bar reads as one solid indigo block
+// regardless of which inner element paints its own background.
+.o_main_navbar {
+    background-color: var(--o-bh-topbar-color, #9900ff) !important;
+    background-image: none !important;
+
+    a:not(.badge), button:not(.badge), div:not(.badge), span:not(.badge), li, ul,
+    .o_navbar_apps_menu,
+    .o_menu_brand,
+    .o_menu_sections,
+    .o_menu_sections button,
+    .o_menu_sections a,
+    .o_menu_systray,
+    .o_menu_systray > div,
+    .o_menu_systray button,
+    .o_menu_systray a,
+    .o_menu_systray .dropdown,
+    .o_menu_systray .dropdown-toggle,
+    .o_menu_systray .o_dropdown,
+    .o_menu_systray .o_dropdown_toggler,
+    .o_dropdown_toggler,
+    .o_dropdown {
+        &:not(.badge):not(.o_notification_counter):not([class*="bg-"]) {
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+    }
+}
+
+// Retheme "primary" color across the whole backend (not just the home menu)
+// to the "Primary Color" company setting, driven by the --o-bh-primary-*
+// custom properties set on <body> by home_menu_service.js.
+//
+// Odoo's own backend build (web/static/src/scss/bootstrap_overridden.scss)
+// strips Bootstrap's usual "bs-" custom-property prefix to "" AND disables
+// Bootstrap's stock per-color generation, regenerating .btn-primary,
+// .text-primary, .bg-primary etc. itself via its own mixins — each one baking
+// its color into a custom property scoped to that class itself (e.g.
+// .btn-primary sets its own local --btn-bg), not a shared root variable.
+// Overriding the actual rendered CSS property directly (background-color,
+// border-color, color) with !important sidesteps that internal, build-specific
+// variable scheme entirely instead of trying to chase its exact names.
+.btn-primary {
+    background-color: var(--o-bh-primary-color, #9900ff) !important;
+    border-color: var(--o-bh-primary-color, #9900ff) !important;
+
+    &:hover, &:focus {
+        background-color: var(--o-bh-primary-hover-color, #8200d9) !important;
+        border-color: var(--o-bh-primary-hover-color, #8200d9) !important;
+    }
+
+    &:active, &.active, &:disabled, &.disabled {
+        background-color: var(--o-bh-primary-active-color, #7a00cc) !important;
+        border-color: var(--o-bh-primary-active-color, #7a00cc) !important;
+    }
+}
+
+.btn-outline-primary {
+    color: var(--o-bh-primary-color, #9900ff) !important;
+    border-color: var(--o-bh-primary-color, #9900ff) !important;
+
+    &:hover, &:focus, &:active, &.active {
+        background-color: var(--o-bh-primary-color, #9900ff) !important;
+        border-color: var(--o-bh-primary-color, #9900ff) !important;
+        color: #fff !important;
+    }
+}
+
+.text-primary {
+    color: var(--o-bh-primary-color, #9900ff) !important;
+}
+
+.bg-primary {
+    background-color: var(--o-bh-primary-color, #9900ff) !important;
+}
+
+.border-primary {
+    border-color: var(--o-bh-primary-color, #9900ff) !important;
+}
+
+// Waffle button states
+.o_navbar_apps_menu {
+
+    // No history on home menu → hide button entirely
+    &.o_bh_no_history {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    // In app → left angle bracket on hover
+    &.o_bh_in_app button {
+        position: relative;
+
+        &:hover .oi-apps {
+            visibility: hidden;
+        }
+
+        &:hover::after {
+            content: "\f104"; // fa-angle-left
+            font-family: FontAwesome;
+            font-size: 1.2rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    // On home menu with history → always show right angle bracket
+    &.o_bh_has_history button {
+        position: relative;
+
+        .oi-apps {
+            visibility: hidden;
+        }
+
+        &::after {
+            content: "\f105"; // fa-angle-right
+            font-family: FontAwesome;
+            font-size: 1.2rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+.o_bh_home_menu {
+    position: relative;
+    z-index: 1;
+    font-size: 1rem;
+
+    .container {
+        @media (min-width: 768px) {
+            max-width: 960px !important;
+        }
+    }
+
+    .o_bh_app {
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        transition: background 0.15s;
+
+        .o_bh_app_icon {
+            width: 72px;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transform-origin: center bottom;
+            transition: box-shadow 0.1s ease-in, transform 0.1s ease-in;
+            box-shadow:
+                0 1px 1px rgba(0, 0, 0, 0.02),
+                0 2px 2px rgba(0, 0, 0, 0.02),
+                0 4px 4px rgba(0, 0, 0, 0.02),
+                0 8px 8px rgba(0, 0, 0, 0.02),
+                0 16px 16px rgba(0, 0, 0, 0.02);
+
+            .fa, .oi {
+                font-size: 36px;
+            }
+        }
+
+        &:hover .o_bh_app_icon {
+            box-shadow:
+                0 2px 2px rgba(0, 0, 0, 0.04),
+                0 4px 4px rgba(0, 0, 0, 0.04),
+                0 8px 8px rgba(0, 0, 0, 0.04),
+                0 16px 16px rgba(0, 0, 0, 0.04),
+                0 24px 24px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+
+        &:active .o_bh_app_icon {
+            transform: translateY(-2px) scale(0.98);
+            transition: none;
+        }
+
+        .o_bh_caption {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        &.o_focused {
+            background: var(--o-bh-primary-color-soft, rgba(153, 0, 255, 0.1));
+            outline: 1px solid var(--o-bh-primary-color, #9900ff);
+            border-radius: 0.5rem;
+        }
+    }
+
+    .o_bh_dragged_app {
+        transition: transform 0.5s;
+        transform: rotate(6deg);
+
+        .o_bh_app_icon {
+            box-shadow: 0 8px 15px -10px black;
+            transform: translateY(-1px);
+        }
+    }
+
+    @media (max-width: 767px) {
+        .o_bh_caption {
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+    }
+}

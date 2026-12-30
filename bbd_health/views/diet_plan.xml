@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="bbd_health_diet_plan" name="Diet Plan">
+<t t-call="website.layout">
+<t t-set="pageName" t-value="'Diet Plan'"/>
+<link rel="stylesheet" href="/bbd_health/static/src/css/diet_plan.css"/>
+<div class="dp">
+<div class="box">
+  <div class="head">
+    <h1>Personalized Diet Plan</h1>
+    <div class="flow"><span>1. Your details</span>➜<span>2. Your BMI</span>➜<span>3. Diet suggestions</span></div>
+  </div>
+  <div class="grid">
+    <aside class="panel learn">
+      <h2>What is BMI?</h2>
+      <p class="lead">A quick check of your weight against your height. It gives your diet plan a starting point.</p>
+      <div class="calc"><strong>Weight (kg) ÷ Height (m)²</strong><small>70 kg at 1.75 m = 22.9</small></div>
+      <div class="scale">
+        <div class="u"><b>Under</b><span>below 18.5</span></div>
+        <div class="n"><b>Normal</b><span>18.5–24.9</span></div>
+        <div class="o"><b>Over</b><span>25–29.9</span></div>
+        <div class="x"><b>Obese</b><span>30+</span></div>
+      </div>
+      <details><summary>Ranges for Indian adults</summary><p>Normal 18.5–22.9, overweight 23–24.9, obese 25 and above. Your result uses the general ranges shown above.</p></details>
+      <details><summary>What BMI cannot tell you</summary><p>It does not measure body fat or muscle, so athletes can read high. It does not apply the same way to children or during pregnancy.</p></details>
+    </aside>
+    <div class="panel">
+      <h2>Your details</h2>
+      <form id="bmiForm" class="fields">
+<div><label for="userName">Full name</label><input type="text" id="userName" class="form-control" placeholder="Your name" required="required"/></div>
+<div><label for="userAge">Age (18+)</label><input type="number" id="userAge" class="form-control" placeholder="25" required="required" min="18" max="100"/></div>
+<div><label for="userMobile">Mobile</label><input type="tel" id="userMobile" class="form-control" placeholder="9876543210" required="required" pattern="[6-9][0-9]{9}" maxlength="10"/></div>
+<div><label for="userGender">Gender</label><select id="userGender" class="form-select" required="required"><option value="" selected="selected" disabled="disabled">Select</option><option>Male</option><option>Female</option></select></div>
+<div><label for="height">Height (cm)</label><input type="number" id="height" class="form-control" placeholder="175" required="required" min="100" max="250"/></div>
+<div><label for="weight">Weight (kg)</label><input type="number" id="weight" class="form-control" placeholder="70" required="required" min="25" max="300" step="0.1"/></div>
+<div><label for="userActivity">Activity</label><select id="userActivity" class="form-select" required="required"><option value="" selected="selected" disabled="disabled">Select</option><option>Sedentary</option><option>Moderate</option><option>Very Active</option></select></div>
+<div><label for="userFood">Food preference</label><select id="userFood" class="form-select"><option value="Vegetarian">Veg</option><option value="Chicken">Non-Veg</option><option value="Seafood">Eggetarian</option></select></div>
+<div><label for="userMedical">Medical condition</label><select id="userMedical" class="form-select"><option>None</option><option>Diabetes</option><option>Thyroid</option><option>PCOS/PCOD</option></select></div>
+        <div class="full">
+          <button type="submit" id="submitBtn" class="btn-go">Calculate BMI &amp; get plan</button>
+          <div id="loadingIndicator" class="spinner-border spinner-border-sm" role="status"></div>
+          <span id="loadingText" style="display:none">Fetching recommendations...</span>
+          <p class="note">On submitting, these details are sent to BBD so our team can follow up.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="resultContainer">
+    <div class="results">
+      <div class="panel" style="text-align:center"><h3>Your BMI</h3><div id="bmiValueCircle" class="bmi-circle">0.0</div><h3 id="bmiCategory">--</h3><a href="#expertSection" class="btn-go">Meet our expert</a></div>
+      <div class="panel"><h3>Your diet tips</h3><div id="planContent"></div><p class="note">General tips based on BMI. With diabetes, thyroid or PCOS, check with your doctor first.</p></div>
+      <div class="panel"><h3>Recipe idea</h3><div id="mealRecommendation"><img id="mealImg" src="" class="meal-img" alt="Suggested meal"/><div id="mealTitle">Meal name</div></div></div>
+    </div>
+    <div class="panel expert" id="expertSection">
+      <img src="/bbd_health/static/src/images/fitness_coach.jpg" alt="BhimShankar"/>
+      <div>
+        <h2>Our expert: BhimShankar</h2>
+        <p>Certified Sports &amp; Performance Nutrition Expert with 10+ years of experience. All-India Police Weightlifting Champion.</p>
+        <ul><li>Customized to your body metrics and lifestyle</li><li>Developed by certified nutritionists and dietitians</li><li>Whole, nutrient-dense foods</li><li>Practical meal ideas and tips</li><li>Sustainable weight management</li></ul>
+        <p>Consultation fee: <s>₹500</s> <strong>₹299 only</strong></p>
+        <button type="button" id="customBtn" class="btn-go" onclick="get_custom_plan()">Get custom plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="/bbd_health/static/src/js/diet_plan.js"></script>
+</t>
+</template>
+</odoo>

@@ -1,0 +1,65 @@
+/* ===== BBD Iron & Wellness — tokens + header (loaded on every page) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap');
+:root{
+  --forest:#10231a; --forest-2:#1a3427; --moss:#2f6b4a; --brass:#c9953c; --brass-2:#e5b95e;
+  --chalk:#f3f6f1; --steel:#8c9a92; --ink:#0c1812; --line:rgba(16,35,26,.12);
+  --head:'Big Shoulders Display','Impact',sans-serif; --body:'Figtree',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--chalk)}
+h1,h2,h3,h4{font-family:var(--head);letter-spacing:.01em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+/* custom scrollbar */
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--forest)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--brass),var(--moss));border-radius:8px;border:2px solid var(--forest)}
+html{scrollbar-color:var(--brass) var(--forest)}
+#ironProgress{position:fixed;top:0;left:0;height:4px;width:0;z-index:10002;background:linear-gradient(90deg,var(--moss),var(--brass-2))}
+
+.iron-announce{background:var(--ink);color:var(--brass-2);overflow:hidden;white-space:nowrap;font-size:.85rem;font-weight:600;padding:.45rem 0}
+.iron-announce div{display:inline-block;padding-left:100%;animation:ironMarquee 28s linear infinite}
+.iron-announce span{margin-right:3rem}
+@keyframes ironMarquee{to{transform:translateX(-100%)}}
+/* slower announcement ticker: a bigger number means slower */
+.iron-announce > div {
+    animation-duration: 95s !important;
+}
+
+/* pause while the mouse is over it, so people can read */
+.iron-announce:hover > div {
+    animation-play-state: paused !important;
+}
+
+.iron-header{position:sticky;top:0;z-index:1030;background:rgba(243,246,241,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s,background .3s}
+.iron-header.is-stuck{box-shadow:0 10px 30px rgba(16,35,26,.15);background:rgba(243,246,241,.96)}
+.iron-row{display:flex;align-items:center;gap:1.25rem;padding:.6rem 0}
+.iron-logo img{width:58px;height:58px;object-fit:contain;transition:transform .5s var(--ease)}
+.iron-logo:hover img{transform:rotate(-8deg) scale(1.08)}
+.iron-search{flex:1;max-width:520px}
+.iron-search .input-group,.iron-search input{border-radius:999px}
+.iron-search input{border:1px solid var(--line);background:#fff;padding-left:1.1rem}
+.iron-search .oi-search,.iron-search .btn{color:var(--moss)!important}
+.iron-nav{display:flex;gap:.25rem;margin:0 auto}
+.iron-link{position:relative;padding:.5rem .9rem;font-family:var(--head);font-weight:800;font-size:1.15rem;letter-spacing:.06em;color:var(--forest)!important;text-decoration:none!important}
+.iron-link::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:2px;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.iron-link:hover::after,.iron-link.active::after{transform:scaleX(1)}
+.iron-actions{display:flex;align-items:center;gap:.5rem}
+.iron-icon{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--forest);background:transparent;border:0;transition:background .25s,transform .25s var(--ease)}
+.iron-icon:hover{background:var(--forest);color:var(--brass-2);transform:translateY(-2px)}
+.my_cart_quantity{position:absolute;top:-2px;right:-4px;background:var(--brass)!important;color:var(--ink)!important;font-size:.65rem;border-radius:999px}
+.iron-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.3rem;border-radius:999px;border:0;font-weight:700;color:var(--ink)!important;text-decoration:none!important;background:linear-gradient(120deg,var(--brass-2),var(--brass));box-shadow:0 6px 18px rgba(201,149,60,.35);position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.iron-btn::before{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .7s}
+.iron-btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(201,149,60,.45)}
+.iron-btn:hover::before{left:130%}
+.iron-btn.dark{background:var(--forest);color:var(--brass-2)!important;box-shadow:0 6px 18px rgba(16,35,26,.3)}
+.iron-btn.ghost{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.6);box-shadow:none}
+.iron-dd{border:0;border-radius:14px;box-shadow:0 18px 40px rgba(16,35,26,.2);padding:.5rem}
+.iron-dd .dropdown-item{border-radius:8px;font-weight:600}
+.iron-dd .dropdown-item:hover{background:var(--forest);color:var(--brass-2)}
+.iron-mobile-bar{display:none;gap:.25rem;overflow-x:auto;padding:0 .5rem .5rem}
+.iron-mobile-bar .iron-link{font-size:1rem;white-space:nowrap}
+.offcanvas.iron-off{background:var(--forest);color:#fff}
+.iron-off .iron-link{display:block;color:#fff!important;font-size:1.5rem}
+.iron-off .btn-close{filter:invert(1)}
+@media(max-width:991.98px){.iron-nav,.iron-search-desk{display:none}.iron-mobile-bar{display:flex}.iron-search{max-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Us | Preview</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* --- PREVIEW ONLY: fake Odoo backend so forms don't break --- */
+        (function () {
+            var realFetch = window.fetch.bind(window);
+            window.fetch = function (url, opts) {
+                var u = String(url);
+                if (u.indexOf('/contact_me') !== -1) {
+                    return Promise.resolve(new Response(JSON.stringify({
+                        jsonrpc: '2.0', id: null,
+                        result: { status: 'success', message: 'PREVIEW: message received (nothing was sent).' }
+                    }), { headers: { 'Content-Type': 'application/json' } }));
+                }
+                return realFetch(url, opts);
+            };
+        })();
+    </script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="../static/src/css/header.css">
+        <div id="ironProgress"></div>
+        <div class="iron-announce" aria-hidden="true">
+            <div>
+                <span>Enjoy complimentary delivery on orders above ₹999</span>
+                <span>Certified organic nutrition, thoughtfully curated for dedicated lifters</span>
+                <span>Discover wholesome whey water, luxurious peanut butter and golden honey</span>
+                <span>Conquer the platform, then replenish with purpose</span>
+                <span>Savour raw forest honey, gathered from nature’s untamed sanctuaries</span>
+                <span>Indulge in irresistibly crunchy peanut butter, crafted for discerning palates</span>
+                <span>Elevate every morning with honest, nourishing essentials</span>
+                <span>FitBite: exceptional crunch, effortlessly portable, under ₹10</span>
+                <span>Where nature’s richness meets your relentless ambition</span>
+                <span>Cultivate enduring rituals with exquisite everyday nutrition</span>
+                <span>Embrace the timeless purity of thoughtfully sourced ingredients</span>
+                <span>Fortify your routine with wholesome multigrain goodness and fresh tofu</span>
+            </div>
+        </div>
+
+        <header class="iron-header" id="ironHeader">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="iron-row">
+                    <a class="iron-logo" href="index.html"><img src="../static/src/images/logo.webp"
+                            alt="BBD Health &amp; Nutrition"></a>
+                    <nav class="iron-nav" aria-label="Main">
+                        <a class="iron-link" href="index.html">Home</a>
+                        <a class="iron-link " href="/shop">Shop</a>
+                        <a class="iron-link " href="/event">Events</a>
+                        <a class="iron-link " href="diet-plan.html">Diet Plan</a>
+                        <a class="iron-link active" href="about_us.html">About</a>
+                        <a class="iron-link " href="contact_us.html">Contact</a>
+                    </nav>
+                    <div class="iron-search iron-search-desk">
+                        <form action="#" class="d-flex" onsubmit="return false"><input type="search"
+                                class="form-control" placeholder="Search products..." /></form>
+                    </div>
+
+
+                    <div class="iron-actions ms-auto ms-lg-0">
+
+                        <a class="iron-icon d-none d-lg-grid" href="/web/login" aria-label="Sign in"><i
+                                class="fas fa-user"></i></a>
+
+
+                        <a href="/shop/cart" class="iron-icon" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <sup class="my_cart_quantity badge d-none">0</sup>
+                        </a>
+                        <a href="contact_us.html?type=partner" class="iron-btn d-none d-md-inline-flex"><i
+                                class="fas fa-handshake"></i> Sell With Us</a>
+                        <button class="iron-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#mainSidebar" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="iron-mobile-bar">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+            </div>
+        </header>
+
+        <div class="offcanvas offcanvas-start iron-off" tabindex="-1" id="mainSidebar"
+            aria-labelledby="mainSidebarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="mainSidebarLabel" style="font-family:var(--head);font-size:1.8rem">BBD
+                    Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+                <hr>
+                <a href="/web/login" class="iron-btn">Sign In</a>
+
+                <div class="mt-4"><a href="contact_us.html?type=partner" class="iron-btn"><i
+                            class="fas fa-handshake"></i> Sell With Us</a></div>
+            </div>
+        </div>
+
+        <main>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Mulish:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../static/src/css/about_us.css"/>
+
+<div class="abx" id="abx">
+  <section class="dark center">
+    <div class="box">
+      <span class="eye">BBD Health &amp; Nutrition</span>
+      <h1>Reviving the Roots<br>of Nutrition</h1>
+      <p>Pure, raw and unadulterated nutrition, made accessible to everyone.</p>
+      <a class="btn-g" href="#journey">Walk through our journey</a>
+    </div>
+  </section>
+
+  <section class="box two" id="journey">
+  
+    <div class="box center">
+      <span class="eye">Our story</span><h2>Why we started</h2>
+      <div class="walk">
+        <div class="step"><b>1</b><h3>The question</h3><p>What we eat every day should be something we can trust. We wanted to know what goes into it and where it comes from.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>2</b><h3>A simple goal</h3><p>Our journey began with one aim: to bring nature’s best nutrients to every home.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>3</b><h3>What we deal in</h3><p>Whey water, peanut butter, honey and more everyday nutrition, chosen with purity in mind.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>4</b><h3>Earning trust</h3><p>Honest labelling, careful sourcing and testing, backed by our FSSAI, QMS and HACCP certificates.</p></div>
+        <span class="arr" aria-hidden="true">➜</span>
+        <div class="step"><b>5</b><h3>A growing community</h3><p>From a small team of health enthusiasts, we have grown into a community built around wellness, purity and balance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box two">
+      <div class="card"><span class="eye">Our mission</span><h2>Healthier lives</h2><p>To empower people to live healthier lives by making pure nutrition accessible to all, with high standards of quality, openness about how and where our products come from, fair prices and caring support.</p></div>
+      <div class="card"><span class="eye">Our vision</span><h2>Nutrition for all</h2><p>To help people get healthy with pure, raw, unadulterated products at comfortable rates, and to create new products that simplify nutrition while respecting each body’s needs.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box center">
+      <span class="eye">The people behind BBD</span><h2>Leadership team</h2>
+      <div class="team">
+        <div class="mem" tabindex="0"><img src="../static/src/images/founder.webp" alt="Vishnu Bhadoria"/><div class="info"><h3>Vishnu Bhadoria</h3><small>Founder &amp; CEO</small></div></div>
+<div class="mem" tabindex="0"><img src="https://ui-avatars.com/api/?name=Rishikesh+Tiwari&amp;background=b49a6a&amp;color=fff&amp;size=600" alt="Rishikesh Tiwari"/><div class="info"><h3>Rishikesh Tiwari</h3><small>Managing Director &amp; CTO</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="box center">
+      <span class="eye">Quality you can check</span><h2>Certifications</h2>
+      <div class="certs"><details><summary>FSSAI Certificate</summary><iframe loading="lazy" title="FSSAI Certificate" src="../static/src/pdf/fssai.pdf#view=FitH"></iframe></details><details><summary>QMS Certificate</summary><iframe loading="lazy" title="QMS Certificate" src="../static/src/pdf/QMS.pdf#view=FitH"></iframe></details><details><summary>QCCI HACCP Certificate</summary><iframe loading="lazy" title="QCCI HACCP Certificate" src="../static/src/pdf/QCCI_HACCP.pdf#view=FitH"></iframe></details></div>
+      <a class="btn-g" href="/shop">Shop our products</a><a class="btn-g" href="contact_us.html">Talk to us</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+    var root = document.getElementById('abx');
+    var sky = document.getElementById('journey');
+    var parts = sky.querySelectorAll('.walk > *');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) { root.classList.add('js'); }
+    function walk() {
+        var box = sky.getBoundingClientRect();
+        var h = window.innerHeight;
+        var p = Math.max(0, Math.min(1, (h - box.top) / Math.max(h, box.height * 0.8)));
+        sky.style.setProperty('--p', p);
+        parts.forEach(function (el, i) {
+            el.classList.toggle('on', p * 14 >= i + 1);
+        });
+    }
+    document.addEventListener('scroll', walk, true);
+    window.addEventListener('resize', walk);
+    walk();
+    root.querySelectorAll('.mem').forEach(function (card) {
+        card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            card.style.setProperty('--y', ((e.clientX - r.left) / r.width - 0.5) * 22 + 'deg');
+            card.style.setProperty('--x', (0.5 - (e.clientY - r.top) / r.height) * 22 + 'deg');
+        });
+        card.addEventListener('mouseleave', function () {
+            card.style.removeProperty('--x');
+            card.style.removeProperty('--y');
+        });
+    });
+})();
+</script>
+</main>
+
+        <link rel="stylesheet" href="../static/src/css/footer.css">
+        <footer class="iron-footer">
+            <div class="foot-cta">
+                <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <h2>Join the BBD family</h2>
+                    <a href="contact_us.html" class="iron-btn" data-magnetic="1">Talk to us</a>
+                </div>
+            </div>
+            <div class="container foot-main">
+                <div class="row g-5">
+                    <div class="col-lg-4 text-center text-lg-start">
+                        <img src="../static/src/images/logo.webp" alt="BBD Logo" class="foot-logo">
+                        <p>Organic nutrition and recovery essentials for powerlifters and everyday athletes.</p>
+                    </div>
+                    <div class="col-6 col-lg-2 offset-lg-1">
+                        <h3>Explore</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="footer-link">Home</a></li>
+                            <li><a href="/shop" class="footer-link">Shop</a></li>
+                            <li><a href="diet-plan.html" class="footer-link">Diet Plan</a></li>
+                            <li><a href="about_us.html" class="footer-link">About</a></li>
+                            <li><a href="contact_us.html" class="footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <h3>Follow</h3>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/story.php?story_fbid=122199842336279523&amp;substory_index=1466913731198550&amp;lid=61558385709380&amp;rdid=URLw71Lhn1BDqgzr#"
+                                class="social-icon-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/bbd_health_nutrition/?utm_source=qr&amp;igsh=ZDNqbmltMGgyamdl#"
+                                class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com/@bbdhealthynutrition?si=mXDvLvdwzWlH7W7K"
+                                class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <h3>Developed by</h3>
+                        <a href="https://techchromosome.com/" class="footer-link d-inline-flex align-items-center gap-2"
+                            target="_blank" rel="noopener">
+                            <img src="../static/src/images/tech_chromosome_logo.png" alt=""
+                                style="width:36px;height:36px"> Tech Chromosome
+                        </a>
+                    </div>
+                </div>
+                <div class="copyright-section">
+                    <p class="copyright-text mb-0">© 2025 BBD. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+
+        <div id="cradle" class="cradle" role="button" tabindex="0" aria-label="Scroll progress. Activate to go to top">
+            <div class="cr-frame">
+                <span class="cr-ball b1"></span><span class="cr-ball b2"></span><span class="cr-ball b3"></span><span
+                    class="cr-ball b4"></span><span class="cr-ball b5"></span>
+            </div>
+            <small id="cradlePct">0%</small>
+        </div>
+        <script src="../static/src/js/site.js"></script>
+        <script src="../static/src/js/page_loader.js"></script>
+
+    </div>
+</body>
+
+</html>

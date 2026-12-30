@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="tc_footer" inherit_id="website.layout" name="BBD Iron Footer">
+        <xpath expr="//footer" position="replace">
+            <link rel="stylesheet" href="/bbd_health/static/src/css/footer.css"/>
+            <footer class="iron-footer">
+                <div class="foot-cta">
+                    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                        <h2>Join the BBD family</h2>
+                        <a href="/contact_us" class="iron-btn" data-magnetic="1">Talk to us</a>
+                    </div>
+                </div>
+                <div class="container foot-main">
+                    <div class="row g-5">
+                        <div class="col-lg-4 text-center text-lg-start">
+                            <img src="/bbd_health/static/src/images/logo.webp" alt="BBD Logo" class="foot-logo"/>
+                            <p>Organic nutrition and recovery essentials for powerlifters and everyday athletes.</p>
+                        </div>
+                        <div class="col-6 col-lg-2 offset-lg-1">
+                            <h3>Explore</h3>
+                            <ul class="list-unstyled">
+                                <li><a href="/" class="footer-link">Home</a></li>
+                                <li><a href="/shop" class="footer-link">Shop</a></li>
+                                <li><a href="/diet-plan" class="footer-link">Diet Plan</a></li>
+                                <li><a href="/about_us" class="footer-link">About</a></li>
+                                <li><a href="/contact_us" class="footer-link">Contact</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-2">
+                            <h3>Follow</h3>
+                            <div class="d-flex gap-2">
+                                <a href="https://www.facebook.com/story.php?story_fbid=122199842336279523&amp;substory_index=1466913731198550&amp;lid=61558385709380&amp;rdid=URLw71Lhn1BDqgzr#" class="social-icon-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://www.instagram.com/bbd_health_nutrition/?utm_source=qr&amp;igsh=ZDNqbmltMGgyamdl#" class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://youtube.com/@bbdhealthynutrition?si=mXDvLvdwzWlH7W7K" class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            </div>
+                        </div>
+                      
+                    </div>
+                    <div class="copyright-section"><p class="copyright-text mb-0">© 2025 BBD. All rights reserved.</p></div>
+                </div>
+            </footer>
+
+           
+            <script src="/bbd_health/static/src/js/site.js"></script>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="tch_bbd_contact" name="Contact Us">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'Contact Us'"/>
+
+            <!-- HEADER -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+            <link rel="stylesheet" href="/bbd_health/static/src/css/header.css"/>
+            <div id="ironProgress"></div>
+            <div class="iron-announce" aria-hidden="true">
+                <div>
+                    <span>Free delivery on orders above ₹999</span>
+                    <span>Certified organic nutrition for lifters</span>
+                    <span>Whey water, peanut butter, honey and more</span>
+                    <span>Fuel the platform. Recover like a pro.</span>
+                </div>
+            </div>
+            <header class="iron-header" id="ironHeader">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="iron-row">
+                        <a class="iron-logo" href="/"><img src="/bbd_health/static/src/images/logo.webp" alt="BBD Health &amp; Nutrition"/></a>
+                        <nav class="iron-nav" aria-label="Main">
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path in ('', '/') else ''}" href="/">Home</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path.startswith('/shop') else ''}" href="/shop">Shop</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path.startswith('/event') else ''}" href="/event">Events</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/diet-plan' else ''}" href="/diet-plan">Diet Plan</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/about_us' else ''}" href="/about_us">About</a>
+                            <a t-attf-class="iron-link #{'active' if request.httprequest.path == '/contact_us' else ''}" href="/contact_us">Contact</a>
+                        </nav>
+                        <div class="iron-search iron-search-desk">
+                            <t t-call="website.website_search_box_input" _classes.f="mt8" search_type.f="products" action.f="/website/search"/>
+                        </div>
+                        <t t-set="is_connected" t-value="not user_id._is_public()"/>
+                        <t t-set="website_sale_cart_quantity" t-value="request.session.get('website_sale_cart_quantity', request.cart.cart_quantity) or 0"/>
+                        <div class="iron-actions ms-auto ms-lg-0">
+                            <t t-if="not is_connected">
+                                <a class="iron-icon d-none d-lg-grid" href="/web/login" aria-label="Sign in"><i class="fas fa-user"></i></a>
+                            </t>
+                            <t t-else="">
+                                <div class="dropdown d-none d-lg-block">
+                                    <a class="iron-icon" href="#" data-bs-toggle="dropdown" aria-label="Account" aria-expanded="false"><i class="fas fa-user"></i></a>
+                                    <ul class="dropdown-menu dropdown-menu-end iron-dd" style="z-index:10000">
+                                        <li><a class="dropdown-item" href="/my/account">Profile</a></li>
+                                        <li><a class="dropdown-item" href="/my/orders">Orders</a></li>
+                                        <li><a class="dropdown-item" href="/my/addresses">Addresses</a></li>
+                                        <li><a class="dropdown-item" href="/shop/wishlist">Wishlist</a></li>
+                                        <li><hr class="dropdown-divider"/></li>
+                                        <li><a class="dropdown-item" href="/web/session/logout?redirect=/">Logout</a></li>
+                                    </ul>
+                                </div>
+                            </t>
+                            <a href="/shop/cart" class="iron-icon" aria-label="Cart">
+                                <i class="fas fa-shopping-bag"></i>
+                                <sup t-attf-class="my_cart_quantity badge #{'d-none' if (website_sale_cart_quantity == 0) else ''}" t-out="website_sale_cart_quantity"
+                                     t-att-data-order-id="request.session.get('sale_order_id', None) if website_sale_cart_quantity else None"/>
+                            </a>
+                            <a href="/contact_us?type=partner" class="iron-btn d-none d-md-inline-flex"><i class="fas fa-handshake"></i> Sell With Us</a>
+                            <button class="iron-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainSidebar" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="iron-mobile-bar">
+                    <a class="iron-link" href="/">Home</a><a class="iron-link" href="/shop">Shop</a>
+                    <a class="iron-link" href="/event">Events</a><a class="iron-link" href="/diet-plan">Diet Plan</a>
+                    <a class="iron-link" href="/about_us">About</a><a class="iron-link" href="/contact_us">Contact</a>
+                </div>
+            </header>
+
+            <div class="offcanvas offcanvas-start iron-off" tabindex="-1" id="mainSidebar" aria-labelledby="mainSidebarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="mainSidebarLabel" style="font-family:var(--head);font-size:1.8rem">BBD Menu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <a class="iron-link" href="/">Home</a><a class="iron-link" href="/shop">Shop</a>
+                    <a class="iron-link" href="/event">Events</a><a class="iron-link" href="/diet-plan">Diet Plan</a>
+                    <a class="iron-link" href="/about_us">About</a><a class="iron-link" href="/contact_us">Contact</a>
+                    <hr/>
+                    <t t-if="not is_connected"><a href="/web/login" class="iron-btn">Sign In</a></t>
+                    <t t-else="">
+                        <a class="iron-link" href="/my/account">Profile</a><a class="iron-link" href="/my/orders">Orders</a>
+                        <a class="iron-link" href="/shop/wishlist">Wishlist</a>
+                        <a class="iron-link" href="/web/session/logout?redirect=/">Logout</a>
+                    </t>
+                    <div class="mt-4"><a href="/contact_us?type=partner" class="iron-btn"><i class="fas fa-handshake"></i> Sell With Us</a></div>
+                </div>
+            </div>
+
+<link rel="stylesheet"
+      href="/bbd_health/static/src/css/contact_us.css"/>
+
+            <div class="lg-contact">
+
+                <!-- HERO -->
+                <section class="lc-hero">
+                    <div class="lc-wrap">
+                        <span class="lc-eyebrow">We are here for you</span>
+                        <h1>Let's Start a<br/><em>Conversation.</em></h1>
+                        <p>
+                            Whether you have a question about our products,
+                            an order, or a partnership opportunity, our team
+                            would be delighted to hear from you.
+                        </p>
+                        <div class="lc-hero-tag">
+                            BBD Health &amp; Nutrition · Reviving the Roots of Nutrition
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CONTACT SECTION -->
+                <section class="lc-main">
+                    <div class="lc-wrap">
+                        <div class="lc-grid">
+
+                            <!-- LEFT CONTACT INFORMATION -->
+                            <aside class="lc-info">
+                                <div class="lc-info-inner">
+                                    <span class="lc-eyebrow">Get in touch</span>
+                                    <h2>Contact<br/>Information</h2>
+                                    <p class="lc-info-intro">
+                                        Have something in mind? Reach out to us.
+                                        We would love to help you.
+                                    </p>
+
+                                    <div class="lc-info-item">
+                                        <div class="lc-icon">☎</div>
+                                        <div>
+                                            <small>Call Us</small>
+                                            <a href="tel:+918770661146">+91 8770661146</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="lc-info-item">
+                                        <div class="lc-icon">✉</div>
+                                        <div>
+                                            <small>Email Us</small>
+                                            <a href="mailto:bbdnutritionorganic@gmail.com">
+                                                bbdnutritionorganic@gmail.com
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="lc-info-item">
+                                        <div class="lc-icon">⌖</div>
+                                        <div>
+                                            <small>Visit Our Headquarters</small>
+                                            <span>
+                                                Banke Bihari Dudh Dairy, C Sector,
+                                                Nehru Nagar, Bhopal, Madhya Pradesh
+                                                462003, India
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="lc-social">
+                                        <a href="https://www.facebook.com/share/p/19zbwEZSt3/"
+                                           target="_blank" rel="noopener noreferrer"
+                                           aria-label="Facebook">FB</a>
+
+                                        <a href="https://www.instagram.com/bbd_health_nutrition"
+                                           target="_blank" rel="noopener noreferrer"
+                                           aria-label="Instagram">IG</a>
+
+                                        <a href="https://youtube.com/@bbdhealthynutrition"
+                                           target="_blank" rel="noopener noreferrer"
+                                           aria-label="YouTube">YT</a>
+                                    </div>
+
+                                    <div class="lc-map">
+                                        <iframe
+                                            src="https://www.google.com/maps?q=Banke+Bihari+Dudh+Dairy,+C+Sector,+Nehru+Nagar,+Bhopal,+Madhya+Pradesh+462003&amp;output=embed"
+                                            loading="lazy"
+                                            allowfullscreen=""
+                                            title="BBD Health and Nutrition Location">
+                                        </iframe>
+                                    </div>
+                                </div>
+                            </aside>
+
+                            <!-- RIGHT FORM -->
+                            <div class="lc-form-card">
+
+                                <div id="successMessage" class="lc-success">
+                                    <div class="lc-success-icon">✓</div>
+                                    <h3>Message Sent!</h3>
+                                    <p id="actual_message">
+                                        Thank you for reaching out.
+                                        Our team will be in touch shortly.
+                                    </p>
+                                    <button type="button"
+                                            class="lc-reset"
+                                            onclick="resetForm()">
+                                        Send Another Message
+                                    </button>
+                                </div>
+
+                                <form id="contactForm"
+                                      onsubmit="handleFormSubmit(event)">
+
+                                    <div class="lc-form-head">
+                                        <span class="lc-eyebrow">Write to us</span>
+                                        <h2>We'd Love to<br/>Hear From You.</h2>
+                                        <p>
+                                            Share your thoughts, questions or
+                                            requirements. Fill in the details
+                                            below and let us take it from here.
+                                        </p>
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-md-6 lc-field">
+                                            <label for="firstName" class="lc-label">
+                                                Your Name *
+                                            </label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="firstName"
+                                                   name="name"
+                                                   placeholder="Enter your full name"
+                                                   autocomplete="name"
+                                                   required="required"/>
+                                        </div>
+
+                                        <div class="col-md-6 lc-field">
+                                            <label for="phNumber" class="lc-label">
+                                                Phone Number *
+                                            </label>
+                                            <input type="tel"
+                                                   class="form-control"
+                                                   id="phNumber"
+                                                   name="phone"
+                                                   placeholder="+91 XXXXX XXXXX"
+                                                   autocomplete="tel"
+                                                   required="required"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="lc-field">
+                                        <label for="email" class="lc-label">
+                                            Email Address *
+                                        </label>
+                                        <input type="email"
+                                               class="form-control"
+                                               id="email"
+                                               name="email"
+                                               placeholder="you@example.com"
+                                               autocomplete="email"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="lc-field">
+                                        <label for="topic" class="lc-label">
+                                            How Can We Help?
+                                        </label>
+                                        <select class="form-select"
+                                                id="topic"
+                                                name="topic">
+                                            <option value="General Inquiry">
+                                                General Inquiry
+                                            </option>
+                                            <option value="Order Status">
+                                                Order Status
+                                            </option>
+                                            <option value="Diet Plan Consultation">
+                                                Diet Plan Consultation
+                                            </option>
+                                            <option value="Product Support">
+                                                Product Support
+                                            </option>
+                                            <option value="Selling Partnership"
+                                                    t-att-selected="'selected' if request.params.get('type') == 'partner' else None">
+                                                Selling Partnership
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="lc-field">
+                                        <label for="message" class="lc-label">
+                                            Your Message *
+                                        </label>
+                                        <textarea class="form-control"
+                                                  id="message"
+                                                  name="message"
+                                                  rows="5"
+                                                  placeholder="Tell us how we can help you..."
+                                                  required="required"></textarea>
+                                    </div>
+
+                                    <button type="submit"
+                                            id="submitBtn"
+                                            class="lc-submit">
+                                        <span>Send Message</span>
+                                        <span aria-hidden="true">→</span>
+                                    </button>
+
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <div class="lc-bottom">
+                    <span>BB D</span> · Reviving the Roots of Nutrition
+                </div>
+
+            </div>
+
+            <script src="/bbd_health/static/src/js/contact_us.js"></script>
+            
+        </t>
+    </template>
+</odoo>

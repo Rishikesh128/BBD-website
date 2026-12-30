@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="bbd_page_loader" inherit_id="website.layout" name="BBD Page Loader">
+        <xpath expr="//head" position="inside">
+            <script src="/bbd_health/static/src/js/page_loader.js"></script>
+        </xpath>
+    </template>
+</odoo>

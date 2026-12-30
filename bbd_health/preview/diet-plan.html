@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Diet Plan | Preview</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* --- PREVIEW ONLY: fake Odoo backend so forms don't break --- */
+        (function () {
+            var realFetch = window.fetch.bind(window);
+            window.fetch = function (url, opts) {
+                var u = String(url);
+                if (u.indexOf('/contact_me') !== -1) {
+                    return Promise.resolve(new Response(JSON.stringify({
+                        jsonrpc: '2.0', id: null,
+                        result: { status: 'success', message: 'PREVIEW: message received (nothing was sent).' }
+                    }), { headers: { 'Content-Type': 'application/json' } }));
+                }
+                return realFetch(url, opts);
+            };
+        })();
+    </script>
+</head>
+
+<body>
+    <div id="wrapwrap">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link rel="stylesheet" href="../static/src/css/header.css">
+        <div id="ironProgress"></div>
+        <div class="iron-announce" aria-hidden="true">
+            <div>
+                <span>Enjoy complimentary delivery on orders above ₹999</span>
+                <span>Certified organic nutrition, thoughtfully curated for dedicated lifters</span>
+                <span>Discover wholesome whey water, luxurious peanut butter and golden honey</span>
+                <span>Conquer the platform, then replenish with purpose</span>
+                <span>Savour raw forest honey, gathered from nature’s untamed sanctuaries</span>
+                <span>Indulge in irresistibly crunchy peanut butter, crafted for discerning palates</span>
+                <span>Elevate every morning with honest, nourishing essentials</span>
+                <span>FitBite: exceptional crunch, effortlessly portable, under ₹10</span>
+                <span>Where nature’s richness meets your relentless ambition</span>
+                <span>Cultivate enduring rituals with exquisite everyday nutrition</span>
+                <span>Embrace the timeless purity of thoughtfully sourced ingredients</span>
+                <span>Fortify your routine with wholesome multigrain goodness and fresh tofu</span>
+            </div>
+        </div>
+
+        <header class="iron-header" id="ironHeader">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="iron-row">
+                    <a class="iron-logo" href="index.html"><img src="../static/src/images/logo.webp"
+                            alt="BBD Health &amp; Nutrition"></a>
+                    <nav class="iron-nav" aria-label="Main">
+                        <a class="iron-link" href="index.html">Home</a>
+                        <a class="iron-link " href="/shop">Shop</a>
+                        <a class="iron-link " href="/event">Events</a>
+                        <a class="iron-link active" href="diet-plan.html">Diet Plan</a>
+                        <a class="iron-link " href="about_us.html">About</a>
+                        <a class="iron-link " href="contact_us.html">Contact</a>
+                    </nav>
+                    <div class="iron-search iron-search-desk">
+                        <form action="#" class="d-flex" onsubmit="return false"><input type="search"
+                                class="form-control" placeholder="Search products..." /></form>
+                    </div>
+
+
+                    <div class="iron-actions ms-auto ms-lg-0">
+
+                        <a class="iron-icon d-none d-lg-grid" href="/web/login" aria-label="Sign in"><i
+                                class="fas fa-user"></i></a>
+
+
+                        <a href="/shop/cart" class="iron-icon" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <sup class="my_cart_quantity badge d-none">0</sup>
+                        </a>
+                        <a href="contact_us.html?type=partner" class="iron-btn d-none d-md-inline-flex"><i
+                                class="fas fa-handshake"></i> Sell With Us</a>
+                        <button class="iron-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#mainSidebar" aria-label="Menu"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="iron-mobile-bar">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+            </div>
+        </header>
+
+        <div class="offcanvas offcanvas-start iron-off" tabindex="-1" id="mainSidebar"
+            aria-labelledby="mainSidebarLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="mainSidebarLabel" style="font-family:var(--head);font-size:1.8rem">BBD
+                    Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <a class="iron-link" href="index.html">Home</a><a class="iron-link" href="/shop">Shop</a>
+                <a class="iron-link" href="/event">Events</a><a class="iron-link" href="diet-plan.html">Diet Plan</a>
+                <a class="iron-link" href="about_us.html">About</a><a class="iron-link"
+                    href="contact_us.html">Contact</a>
+                <hr>
+                <a href="/web/login" class="iron-btn">Sign In</a>
+
+                <div class="mt-4"><a href="contact_us.html?type=partner" class="iron-btn"><i
+                            class="fas fa-handshake"></i> Sell With Us</a></div>
+            </div>
+        </div>
+
+        <main>
+<link rel="stylesheet" href="../static/src/css/diet_plan.css">
+<div class="dp">
+<div class="box">
+  <div class="head">
+    <h1>Personalized Diet Plan</h1>
+    <div class="flow"><span>1. Your details</span>➜<span>2. Your BMI</span>➜<span>3. Diet suggestions</span></div>
+  </div>
+  <div class="grid">
+    <aside class="panel learn">
+      <h2>What is BMI?</h2>
+      <p class="lead">A quick check of your weight against your height. It gives your diet plan a starting point.</p>
+      <div class="calc"><strong>Weight (kg) ÷ Height (m)²</strong><small>70 kg at 1.75 m = 22.9</small></div>
+      <div class="scale">
+        <div class="u"><b>Under</b><span>below 18.5</span></div>
+        <div class="n"><b>Normal</b><span>18.5–24.9</span></div>
+        <div class="o"><b>Over</b><span>25–29.9</span></div>
+        <div class="x"><b>Obese</b><span>30+</span></div>
+      </div>
+      <details><summary>Ranges for Indian adults</summary><p>Normal 18.5–22.9, overweight 23–24.9, obese 25 and above. Your result uses the general ranges shown above.</p></details>
+      <details><summary>What BMI cannot tell you</summary><p>It does not measure body fat or muscle, so athletes can read high. It does not apply the same way to children or during pregnancy.</p></details>
+    </aside>
+    <div class="panel">
+      <h2>Your details</h2>
+      <form id="bmiForm" class="fields">
+<div><label for="userName">Full name</label><input type="text" id="userName" class="form-control" placeholder="Your name" required="required"/></div>
+<div><label for="userAge">Age (18+)</label><input type="number" id="userAge" class="form-control" placeholder="25" required="required" min="18" max="100"/></div>
+<div><label for="userMobile">Mobile</label><input type="tel" id="userMobile" class="form-control" placeholder="9876543210" required="required" pattern="[6-9][0-9]{9}" maxlength="10"/></div>
+<div><label for="userGender">Gender</label><select id="userGender" class="form-select" required="required"><option value="" selected="selected" disabled="disabled">Select</option><option>Male</option><option>Female</option></select></div>
+<div><label for="height">Height (cm)</label><input type="number" id="height" class="form-control" placeholder="175" required="required" min="100" max="250"/></div>
+<div><label for="weight">Weight (kg)</label><input type="number" id="weight" class="form-control" placeholder="70" required="required" min="25" max="300" step="0.1"/></div>
+<div><label for="userActivity">Activity</label><select id="userActivity" class="form-select" required="required"><option value="" selected="selected" disabled="disabled">Select</option><option>Sedentary</option><option>Moderate</option><option>Very Active</option></select></div>
+<div><label for="userFood">Food preference</label><select id="userFood" class="form-select"><option value="Vegetarian">Veg</option><option value="Chicken">Non-Veg</option><option value="Seafood">Eggetarian</option></select></div>
+<div><label for="userMedical">Medical condition</label><select id="userMedical" class="form-select"><option>None</option><option>Diabetes</option><option>Thyroid</option><option>PCOS/PCOD</option></select></div>
+        <div class="full">
+          <button type="submit" id="submitBtn" class="btn-go">Calculate BMI &amp; get plan</button>
+          <div id="loadingIndicator" class="spinner-border spinner-border-sm" role="status"></div>
+          <span id="loadingText" style="display:none">Fetching recommendations...</span>
+          <p class="note">On submitting, these details are sent to BBD so our team can follow up.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="resultContainer">
+    <div class="results">
+      <div class="panel" style="text-align:center"><h3>Your BMI</h3><div id="bmiValueCircle" class="bmi-circle">0.0</div><h3 id="bmiCategory">--</h3><a href="#expertSection" class="btn-go">Meet our expert</a></div>
+      <div class="panel"><h3>Your diet tips</h3><div id="planContent"></div><p class="note">General tips based on BMI. With diabetes, thyroid or PCOS, check with your doctor first.</p></div>
+      <div class="panel"><h3>Recipe idea</h3><div id="mealRecommendation"><img id="mealImg" src="" class="meal-img" alt="Suggested meal"/><div id="mealTitle">Meal name</div></div></div>
+    </div>
+    <div class="panel expert" id="expertSection">
+      <img src="../static/src/images/fitness_coach.jpg" alt="BhimShankar"/>
+      <div>
+        <h2>Our expert: BhimShankar</h2>
+        <p>Certified Sports &amp; Performance Nutrition Expert with 10+ years of experience. All-India Police Weightlifting Champion.</p>
+        <ul><li>Customized to your body metrics and lifestyle</li><li>Developed by certified nutritionists and dietitians</li><li>Whole, nutrient-dense foods</li><li>Practical meal ideas and tips</li><li>Sustainable weight management</li></ul>
+        <p>Consultation fee: <s>₹500</s> <strong>₹299 only</strong></p>
+        <button type="button" id="customBtn" class="btn-go" onclick="get_custom_plan()">Get custom plan</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="../static/src/js/diet_plan.js"></script>
+</main>
+
+<link rel="stylesheet" href="../static/src/css/footer.css">
+        <footer class="iron-footer">
+            <div class="foot-cta">
+                <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <h2>Join the BBD family</h2>
+                    <a href="contact_us.html" class="iron-btn" data-magnetic="1">Talk to us</a>
+                </div>
+            </div>
+            <div class="container foot-main">
+                <div class="row g-5">
+                    <div class="col-lg-4 text-center text-lg-start">
+                        <img src="../static/src/images/logo.webp" alt="BBD Logo" class="foot-logo">
+                        <p>Organic nutrition and recovery essentials for powerlifters and everyday athletes.</p>
+                    </div>
+                    <div class="col-6 col-lg-2 offset-lg-1">
+                        <h3>Explore</h3>
+                        <ul class="list-unstyled">
+                            <li><a href="index.html" class="footer-link">Home</a></li>
+                            <li><a href="/shop" class="footer-link">Shop</a></li>
+                            <li><a href="diet-plan.html" class="footer-link">Diet Plan</a></li>
+                            <li><a href="about_us.html" class="footer-link">About</a></li>
+                            <li><a href="contact_us.html" class="footer-link">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <h3>Follow</h3>
+                        <div class="d-flex gap-2">
+                            <a href="https://www.facebook.com/story.php?story_fbid=122199842336279523&amp;substory_index=1466913731198550&amp;lid=61558385709380&amp;rdid=URLw71Lhn1BDqgzr#"
+                                class="social-icon-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/bbd_health_nutrition/?utm_source=qr&amp;igsh=ZDNqbmltMGgyamdl#"
+                                class="social-icon-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="https://youtube.com/@bbdhealthynutrition?si=mXDvLvdwzWlH7W7K"
+                                class="social-icon-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-3">
+                        <h3>Developed by</h3>
+                        <a href="https://techchromosome.com/" class="footer-link d-inline-flex align-items-center gap-2"
+                            target="_blank" rel="noopener">
+                            <img src="../static/src/images/tech_chromosome_logo.png" alt=""
+                                style="width:36px;height:36px"> Tech Chromosome
+                        </a>
+                    </div>
+                </div>
+                <div class="copyright-section">
+                    <p class="copyright-text mb-0">© 2025 BBD. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+
+        <div id="cradle" class="cradle" role="button" tabindex="0" aria-label="Scroll progress. Activate to go to top">
+            <div class="cr-frame">
+                <span class="cr-ball b1"></span><span class="cr-ball b2"></span><span class="cr-ball b3"></span><span
+                    class="cr-ball b4"></span><span class="cr-ball b5"></span>
+            </div>
+            <small id="cradlePct">0%</small>
+        </div>
+        <script src="../static/src/js/site.js"></script>
+        <script src="../static/src/js/page_loader.js"></script>
+
+    </div>
+</body>
+
+</html>
